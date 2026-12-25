@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>弟弟英语带读</title>
+<link rel="preload" as="image" href="assets/hero.svg" />
 <style>
   :root{
     --bg:#e9efff; --card:#ffffff; --card2:#dde6ff; --ink:#1b1e4b; --muted:#4d5485;
@@ -358,17 +359,43 @@
   @media (prefers-reduced-motion: reduce){
     button{transition:none;}
   }
+
+  /* ===== 写实机甲照片（炫卡斗士） ===== */
+  .bg-mecha{display:none;}
+  .home-head{
+    background:linear-gradient(90deg, rgba(14,10,38,.92) 0%, rgba(14,10,38,.64) 52%, rgba(14,10,38,.10) 84%),
+               url(assets/hero.svg) 74% 36% / cover no-repeat #171233;
+    min-height:218px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  }
+  .home-head::after{display:none;}
+  .home-head h1{max-width:64%;}
+  .home-head p{max-width:60%; background:rgba(10,8,32,.58); padding:5px 11px; border-radius:10px;}
+  .mode-btn{padding:0 0 16px; min-height:0; justify-content:flex-start; gap:3px;}
+  .mode-btn::before{z-index:2;}
+  .mode-btn::after{display:none;}
+  .mode-img{width:100%; height:128px; object-fit:cover; object-position:center 30%; display:block;}
+  .mode-btn .t{margin-top:11px; padding:0 8px;}
+  .mode-btn .d{padding:0 8px;}
+  .topbar::after{
+    content:""; flex:none; width:56px; height:56px; margin-left:auto;
+    border-radius:16px; border:2px solid var(--line);
+    background-size:cover; background-position:center 28%;
+  }
+  #view-units .topbar::after, #view-read .topbar::after{background-image:url(assets/card-read.svg);}
+  #view-dict-setup .topbar::after, #view-dict-run .topbar::after,
+  #view-dict-answer .topbar::after{background-image:url(assets/card-dict.svg);}
+  #view-flash .topbar::after{background-image:url(assets/card-flash.svg);}
+  #view-photo .topbar::after{background-image:url(assets/card-photo.svg);}
+  @media (max-width:560px){
+    .home-head{min-height:208px;}
+    .home-head h1{max-width:68%; font-size:26px; white-space:nowrap;}
+    .home-head p{max-width:58%; font-size:14px;}
+    .mode-img{height:104px;}
+    .topbar::after{width:48px; height:48px;}
+  }
 </style>
 </head>
 <body>
-<div class="bg-mecha" aria-hidden="true">
-<svg viewBox="0 0 300 320" fill="currentColor">
-  <path d="M150 18 L176 62 L224 50 L206 96 L238 118 L214 156 L226 300 L74 300 L86 156 L62 118 L94 96 L76 50 L124 62 Z"/>
-  <path d="M104 118 h92 l-12 44 h-68 Z" fill="var(--bg)" opacity=".55"/>
-  <circle cx="150" cy="216" r="34" fill="var(--bg)" opacity=".55"/>
-  <path d="M40 300 L86 190 L112 300 Z M260 300 L214 190 L188 300 Z"/>
-</svg>
-</div>
 <main>
 
   <!-- 首页 -->
@@ -377,44 +404,6 @@
       <span class="hero-badge">⚡ 炫卡斗士主题 · 能量满格</span>
       <h1>三年级英语带读</h1>
       <p id="editionDesc">人教版 PEP 三年级上册 · 2024 新版</p>
-      <div class="hero-figures" aria-hidden="true">
-<svg viewBox="0 0 230 185" role="img">
-  <!-- 机甲战士（原创） -->
-  <g>
-    <path d="M150 34 L132 6 L162 20 L188 4 L180 34 Z" fill="#ffd640" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M122 52 L136 30 H186 L200 52 L194 92 L176 106 H146 L128 92 Z" fill="#dfe6ff" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M122 52 L136 30 H161 V106 H146 L128 92 Z" fill="#8fa8ff"/>
-    <path d="M134 66 L156 60 L154 74 L138 76 Z M188 66 L166 60 L168 74 L184 76 Z" fill="#00e5ff" stroke="#14194f" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M150 90 h22 l-4 10 h-14 Z" fill="#3b4fd8"/>
-    <path d="M112 112 L146 100 H178 L214 112 L222 150 L198 162 L192 138 H132 L126 162 L102 150 Z" fill="#3b4fd8" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M112 112 L146 100 H162 V138 H132 L126 162 L102 150 Z" fill="#6a2ff2"/>
-    <path d="M102 150 L126 162 L122 185 H94 Z M222 150 L198 162 L202 185 H230 Z" fill="#ff4d6d" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="162" cy="126" r="15" fill="#ffd640" stroke="#14194f" stroke-width="4"/>
-    <path d="M162 114 L169 126 L162 138 L155 126 Z" fill="#ff8a00"/>
-    <path d="M132 138 H192 L188 185 H136 Z" fill="#27318f" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-  </g>
-  <!-- 少年主角（原创） -->
-  <g>
-    <path d="M58 122 L34 92 L48 82 L72 108 Z" fill="#ff8a3d" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-    <g transform="rotate(-14 30 66)">
-      <rect x="12" y="40" width="38" height="54" rx="7" fill="#00c2ff" stroke="#fff" stroke-width="4"/>
-      <path d="M34 48 L22 72 H31 L27 88 L43 62 H34 Z" fill="#ffd640" stroke="#14194f" stroke-width="2.5" stroke-linejoin="round"/>
-    </g>
-    <circle cx="42" cy="88" r="10" fill="#ffd9b3" stroke="#14194f" stroke-width="3.5"/>
-    <path d="M52 116 L84 104 L112 118 L118 185 H44 Z" fill="#ff8a3d" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M70 110 L84 104 L96 112 L90 185 H66 Z" fill="#fff"/>
-    <path d="M84 104 L78 128 L90 128 Z" fill="#00a8e8"/>
-    <path d="M112 118 L132 142 L120 154 L104 132 Z" fill="#ff8a3d" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="126" cy="150" r="9" fill="#ffd9b3" stroke="#14194f" stroke-width="3.5"/>
-    <circle cx="81" cy="76" r="34" fill="#ffd9b3" stroke="#14194f" stroke-width="4"/>
-    <path d="M47 72 L40 38 L60 52 L64 24 L82 44 L96 20 L102 46 L120 34 L112 66 L98 50 L84 62 L66 50 L54 66 Z" fill="#4a2c14" stroke="#14194f" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="68" cy="78" r="4.5" fill="#14194f"/><circle cx="94" cy="78" r="4.5" fill="#14194f"/>
-    <path d="M60 68 q8-5 15-1 M88 67 q8-4 14 1" fill="none" stroke="#14194f" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M70 94 q11 9 22 0" fill="none" stroke="#14194f" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="56" cy="90" r="6" fill="#ffb3a0" opacity=".8"/><circle cx="106" cy="90" r="6" fill="#ffb3a0" opacity=".8"/>
-  </g>
-</svg>
-</div>
     </div>
     <div class="edition-row">
       <span class="label">课本版本</span>
@@ -425,22 +414,22 @@
     </div>
     <div class="mode-grid">
       <button type="button" class="mode-btn" data-mode="read">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L24 18 H40 Z" fill="#ffd640" stroke="#14194f" stroke-width="3" stroke-linejoin="round"/><path d="M14 30 L20 16 H44 L50 30 L46 48 L38 54 H26 L18 48 Z" fill="#dfe6ff" stroke="#14194f" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 32 L30 28 L29 37 L22 38 Z M44 32 L34 28 L35 37 L42 38 Z" fill="#00c2ff" stroke="#14194f" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 46 h12" stroke="#3b4fd8" stroke-width="4" stroke-linecap="round"/><path d="M10 26 v16 M54 26 v16" stroke="#ff4d6d" stroke-width="6" stroke-linecap="round"/></svg></span>
+        <img class="mode-img" src="assets/card-read.svg" alt="" />
         <span class="t">带读课文</span>
         <span class="d">点单词、点句子就读</span>
       </button>
       <button type="button" class="mode-btn" data-mode="dict">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 L52 12 V30 C52 45 43 54 32 59 C21 54 12 45 12 30 V12 Z" fill="#6a2ff2" stroke="#14194f" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 5 L52 12 V30 C52 45 43 54 32 59 Z" fill="#3b4fd8"/><path d="M22 32 q10-12 20 0 q-10 12-20 0Z" fill="#fff"/><circle cx="32" cy="32" r="6" fill="#00c2ff" stroke="#14194f" stroke-width="2.5"/><path d="M32 14 l3 6 h-6 Z" fill="#ffd640"/></svg></span>
+        <img class="mode-img" src="assets/card-dict.svg" alt="" />
         <span class="t">报听写</span>
         <span class="d">自动读词，写完对答案</span>
       </button>
       <button type="button" class="mode-btn" data-mode="flash">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-10 32 32)"><rect x="16" y="7" width="32" height="50" rx="7" fill="#00a8e8" stroke="#14194f" stroke-width="3.5"/><rect x="21" y="12" width="22" height="40" rx="4" fill="none" stroke="#fff" stroke-width="3"/><path d="M36 17 L25 36 H32 L29 48 L42 28 H35 Z" fill="#ffd640" stroke="#14194f" stroke-width="2.5" stroke-linejoin="round"/></g></svg></span>
+        <img class="mode-img" src="assets/card-flash.svg" alt="" />
         <span class="t">背单词</span>
         <span class="d">翻卡片，不会的反复练</span>
       </button>
       <button type="button" class="mode-btn" data-mode="photo">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22 V10 a2 2 0 0 1 2-2 h12 M42 8 h12 a2 2 0 0 1 2 2 v12 M56 42 v12 a2 2 0 0 1-2 2 H42 M22 56 H10 a2 2 0 0 1-2-2 V42" fill="none" stroke="#00a676" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="12" fill="#dfe6ff" stroke="#14194f" stroke-width="3.5"/><circle cx="32" cy="32" r="6" fill="#00c2ff"/><path d="M14 32 h36" stroke="#ff4d6d" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 5"/></svg></span>
+        <img class="mode-img" src="assets/card-photo.svg" alt="" />
         <span class="t">拍照识别</span>
         <span class="d">拍课本外的英文也能读</span>
       </button>
