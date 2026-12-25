@@ -404,6 +404,107 @@
     .topbar-mecha{width:48px; height:48px;}
     .unit-img{width:62px; height:62px;}
   }
+
+  /* ===== 学句型（语法闯关） ===== */
+  .mode-btn:nth-child(5)::before{background:linear-gradient(90deg,#ffd640,#ff8a00,#ff4d8d);}
+  .mode-btn.wide{flex-direction:row; align-items:stretch; text-align:left; padding:0; min-height:118px;}
+  .mode-btn.wide .mode-img{width:42%; height:auto; min-height:118px; flex:none;}
+  .mode-btn.wide .txt{display:flex; flex-direction:column; justify-content:center; gap:3px; padding:14px 16px 14px 4px;}
+  .mode-btn.wide .t{margin-top:0;}
+  .unit-btn>span:nth-of-type(1){flex:1; min-width:0;}
+  .gram-stars{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    background:var(--amber-bg); border:2px solid var(--amber); border-radius:16px;
+    padding:12px 16px; font-size:17px; font-weight:800; color:var(--amber); margin-bottom:12px;
+  }
+  .gram-stars .tip{font-weight:700; font-size:15px;}
+  .pat-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;}
+  .pat-btn{
+    background:var(--card); border:3px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+    padding:14px 12px; min-height:92px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  .pat-btn .p-no{font-size:14px; font-weight:800; color:var(--muted);}
+  .pat-btn .p-t{font-size:21px; font-weight:900; color:var(--primary-d); line-height:1.25;}
+  .pat-btn .p-star{font-size:15px; color:#f5a400; letter-spacing:2px; min-height:20px;}
+  .pat-btn.on{border-color:#f5a400; background:linear-gradient(145deg, var(--playing-bg), var(--card));}
+  .gram-card{
+    background:var(--card); border:3px solid var(--line); border-radius:22px; box-shadow:var(--shadow);
+    padding:18px 16px; margin-bottom:16px;
+  }
+  .gram-card h3{margin:0 0 4px; font-size:23px; color:var(--primary-d);}
+  .gram-mean{font-size:18px; margin:0 0 14px;}
+  .gram-blocks{display:flex; flex-wrap:wrap; gap:9px; margin-bottom:14px;}
+  .g-block{
+    border-radius:16px; padding:10px 14px 8px; min-height:66px; text-align:center;
+    border:3px solid var(--line); background:var(--primary-soft); color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  }
+  .g-block .g-en{font-size:23px; font-weight:900; line-height:1.2;}
+  .g-block .g-zh{font-size:14px; color:var(--muted); font-weight:700;}
+  .g-block.c1{background:var(--note-bg); border-color:var(--note-line);}
+  .g-block.c2{background:var(--card2);}
+  .g-block.slot{background:var(--amber-bg); border-color:#f5a400; border-style:dashed;}
+  .g-block.slot .g-zh{color:var(--amber);}
+  .gram-sent-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .gram-sent{font-size:27px; font-weight:900; line-height:1.3; flex:1; min-width:200px;}
+  .gram-zh{font-size:18px; color:var(--muted); margin-top:4px; font-weight:700;}
+  .gram-ans{
+    margin-top:12px; width:100%; text-align:left; min-height:56px; padding:10px 16px;
+    background:var(--note-bg); color:var(--note-ink); border:2px solid var(--note-line);
+    border-radius:16px; font-size:18px; font-weight:800;
+  }
+  .step-card{
+    background:var(--card); border:3px solid var(--line); border-radius:22px; box-shadow:var(--shadow);
+    padding:18px 16px; margin-bottom:16px;
+  }
+  .step-card h3{margin:0 0 4px; font-size:22px; color:var(--primary-d);}
+  .step-card .step-tip{font-size:16px; color:var(--muted); margin:0 0 14px;}
+  .opt-chips{display:flex; flex-wrap:wrap; gap:11px;}
+  .opt-chip{
+    min-height:64px; padding:9px 20px; border-radius:999px; border:3px solid var(--line);
+    background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+  }
+  .opt-chip .c-en{font-size:22px; font-weight:900; line-height:1.2;}
+  .opt-chip .c-zh{font-size:14px; color:var(--muted); font-weight:700;}
+  .opt-chip.on{background:linear-gradient(120deg,#ff8a00,#ff4d8d); border-color:#8a2a4d; color:#fff;}
+  .opt-chip.on .c-zh{color:#ffe9f2;}
+  .puzzle-built{
+    min-height:78px; border:3px dashed var(--line); border-radius:18px; padding:12px;
+    display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin-bottom:14px; background:var(--card2);
+  }
+  .puzzle-built .empty-tip{color:var(--muted); font-size:16px; font-weight:700;}
+  .p-word{
+    min-height:56px; padding:8px 18px; border-radius:14px; font-size:23px; font-weight:900;
+    background:var(--card); border:3px solid var(--primary); color:var(--primary-d);
+    box-shadow:0 4px 0 rgba(39,49,143,.18);
+  }
+  .p-word.placed{background:linear-gradient(120deg,#00a676,#2f6bff); border-color:#0b5c46; color:#fff; box-shadow:none;}
+  .puzzle-pool{display:flex; flex-wrap:wrap; gap:11px;}
+  .p-word.used{opacity:.25; pointer-events:none;}
+  .gram-msg{font-size:18px; font-weight:800; min-height:30px; margin:12px 2px 0; color:var(--primary-d);}
+  .gram-msg.good{color:#0b7a55;}
+  @media (prefers-color-scheme: dark){ .gram-msg.good{color:#5eead4;} }
+  .gram-reward{width:min(420px,100%); aspect-ratio:4/3; object-fit:cover; object-position:center 30%;
+    border-radius:20px; border:3px solid #f5a400; margin-top:14px; display:block;}
+  .quiz-q{font-size:24px; font-weight:900; margin-bottom:14px; line-height:1.35;}
+  .quiz-opts{display:flex; flex-direction:column; gap:12px;}
+  .quiz-opt{
+    width:100%; text-align:left; min-height:68px; padding:13px 18px; border-radius:18px;
+    background:var(--card); border:3px solid var(--line); font-size:23px; font-weight:800;
+    box-shadow:0 4px 0 rgba(39,49,143,.14);
+  }
+  .quiz-opt.right{background:linear-gradient(120deg,#00a676,#2f6bff); border-color:#0b5c46; color:#fff;}
+  .quiz-opt.wrong{background:var(--red-bg); border-color:var(--red); color:var(--red);}
+  @keyframes gram-shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  .shake{animation:gram-shake .3s ease 2;}
+  @media (prefers-reduced-motion: reduce){ .shake{animation:none;} }
+  @media (max-width:420px){
+    .gram-sent{font-size:24px;}
+    .g-block .g-en{font-size:20px;}
+    .quiz-opt{font-size:20px;}
+    .pat-btn .p-t{font-size:19px;}
+  }
 </style>
 </head>
 <body>
@@ -457,6 +558,13 @@
         <span class="t">拍照识别</span>
         <span class="d">拍课本外的英文也能读</span>
       </button>
+      <button type="button" class="mode-btn wide" data-mode="grammar">
+        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
+        <span class="txt">
+          <span class="t">学语法 ⭐</span>
+          <span class="d">每个单元两个句型：换词读、拼句子、选一选，攒星星</span>
+        </span>
+      </button>
     </div>
     <div class="home-note" id="editionNote"></div>
   </section>
@@ -491,6 +599,7 @@
     <div class="controls">
       <button type="button" class="btn primary big" id="readAllBtn">▶ 全部连读</button>
       <button type="button" class="btn big hidden" id="readStopBtn">⏹ 停下</button>
+      <button type="button" class="btn big" id="readGrammarBtn">⭐ 学这个单元的语法</button>
     </div>
     <p class="hint" id="readHint">连读时会一个一个发光，跟着读就行。没声音先看手机有没有静音、音量开大。</p>
     <div id="readWords" class="word-grid"></div>
@@ -646,6 +755,70 @@
     </div>
   </section>
 
+  <!-- 学语法 -->
+  <section id="view-grammar" class="hidden">
+    <div class="topbar">
+      <button type="button" class="back-btn" data-back="units">← 返回</button>
+      <div><h2 id="gramTitle">学语法</h2><div class="sub">这个单元要学的两个句型，选一个开始闯关</div></div>
+      <img class="topbar-mecha" alt="" />
+    </div>
+    <div class="gram-stars">
+      <span id="gramStars">★ 本单元星星 0 / 8</span>
+      <span class="tip">家长陪法：不用懂英语，让孩子点一点、跟读出声，答对会自动亮星星。</span>
+    </div>
+    <div class="pat-row" id="gramPatterns"></div>
+
+    <div class="gram-card">
+      <h3 id="gramPatTitle"></h3>
+      <p class="gram-mean" id="gramMean"></p>
+      <div class="gram-blocks" id="gramBlocks"></div>
+      <div class="gram-sent-row">
+        <div style="flex:1; min-width:200px;">
+          <div class="gram-sent en" id="gramSentence"></div>
+          <div class="gram-zh" id="gramZh"></div>
+        </div>
+        <button type="button" class="btn primary big" id="gramSpeakBtn">🔊 读整句</button>
+      </div>
+      <button type="button" class="gram-ans hidden" id="gramAnswer"></button>
+      <div class="dedupe-note" id="gramTip" style="margin:14px 0 0;"></div>
+    </div>
+
+    <div class="step-card">
+      <h3>第 1 关 · 换一换</h3>
+      <p class="step-tip">点一个橙色的词，句子会跟着换。换完大声跟读一遍，看看句子哪里变了。</p>
+      <div class="opt-chips" id="gramOpts"></div>
+    </div>
+
+    <div class="step-card">
+      <h3>第 2 关 · 拼句子</h3>
+      <p class="step-tip">把下面的词块按顺序点进框里，拼出上面这句话。拼对了有机甲奖励，还能得一颗星星。</p>
+      <div class="puzzle-built" id="puzzleBuilt"></div>
+      <div class="puzzle-pool" id="puzzlePool"></div>
+      <div class="gram-msg" id="puzzleMsg" role="status"></div>
+      <img class="gram-reward hidden" id="puzzleReward" alt="炫卡斗士机甲奖励" />
+      <div class="controls" style="margin-bottom:0;">
+        <button type="button" class="btn" id="puzzleResetBtn">重新拼</button>
+        <button type="button" class="btn" id="puzzleHearBtn">🔊 先听一遍句子</button>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h3>第 3 关 · 选一选</h3>
+      <p class="step-tip" id="quizProgress">一共 3 道题，答对一题得一颗星星。选错了没关系，再试一次就行。</p>
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="controls" id="quizHearRow" style="margin-top:0;">
+        <button type="button" class="btn primary big" id="quizHearBtn">🔊 听题目</button>
+      </div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="gram-msg" id="quizMsg" role="status"></div>
+      <img class="gram-reward hidden" id="quizReward" alt="炫卡斗士机甲奖励" />
+      <div class="controls hidden" id="quizNextRow" style="margin-bottom:0;">
+        <button type="button" class="btn primary big" id="quizNextBtn">下一题 →</button>
+        <button type="button" class="btn big hidden" id="quizAgainBtn">再练一轮</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 <script>
 "use strict";
@@ -701,6 +874,121 @@ var BOOKS = {
         sents:[["This one, please.","请给我这个。"],["How many plates?","你要几个盘子？"],["Five.","五个。"],["Happy birthday!","生日快乐！"],["How old are you?","你几岁了？"],["I'm six years old.","我六岁了。"]] }
     ]
   }
+};
+
+/* 语法数据：只做三年级上册课本里实际出现的句型，每单元 2 个。
+   b=橙色词前面的固定块，a=后面的固定块，opts=可以换的橙色词（英文,中文），
+   zb/za=中文句子的前半/后半，ans=配套的答句（点一下能听），tip=小发现（只讲最基础的一点）。 */
+var GRAMMAR = {
+  new: [
+    [ { t:"介绍自己", m:"跟别人打招呼时，告诉他你叫什么名字。",
+        b:[["Hello!","你好"],["I'm","我是"]], a:[[".",""]], zb:"你好！我是", za:"。",
+        opts:[["Mike","迈克"],["Sarah","萨拉"],["Wu Binbin","吴斌斌"],["John","约翰"]],
+        ans:"Nice to meet you. — Nice to meet you too.（见到你很高兴。— 我也很高兴。）",
+        tip:"小发现：I'm 就是 I am 的缩写，意思是「我是」。说自己时用 am：I am …" },
+      { t:"我会这样做", m:"说一说你怎么做，当一个好朋友。",
+        b:[["I","我"]], a:[[".",""]], zb:"我", za:"。",
+        opts:[["listen","倾听"],["smile","微笑"],["help","帮助别人"],["share","分享"]],
+        tip:"小发现：I 后面直接加动作词，句子就说完了：I help.（我帮助别人。）" } ],
+    [ { t:"介绍家人", m:"把家人介绍给朋友认识，指着他说「这是我的……」。",
+        b:[["This is","这是"],["my","我的"]], a:[[".",""]], zb:"这是我的", za:"。",
+        opts:[["mum","妈妈"],["dad","爸爸"],["grandma","奶奶"],["grandpa","爷爷"],["sister","姐姐"],["brother","哥哥"]],
+        tip:"小发现：this 是「这个」，指离自己近的人或东西。This is … 就是「这是……」。" },
+      { t:"这是你的……吗？", m:"不确定是不是对方的家人时，这样问一问。",
+        b:[["Is this","这是"],["your","你的"]], a:[["?","吗"]], zb:"这是你的", za:"吗？",
+        opts:[["sister","姐姐"],["brother","哥哥"],["cousin","堂姐妹"],["mum","妈妈"]],
+        ans:"Yes, it is. / No, it's my cousin.（是的。/ 不，这是我的堂姐妹。）",
+        tip:"小发现：your 是「你的」，my 是「我的」，别弄混啦。问句把 Is 放到最前面。" } ],
+    [ { t:"你有宠物吗？", m:"问朋友家里有没有养小动物。",
+        b:[["Do you have","你有"],["a","一只"]], a:[["?","吗"]], zb:"你有一只", za:"吗？",
+        opts:[["cat","猫"],["dog","狗"],["rabbit","兔子"],["bird","鸟"]],
+        ans:"Yes, I do. / No, I don't.（是的，我有。/ 不，我没有。）",
+        tip:"小发现：问「你有……吗」用 Do you have …? 回答 Yes, I do. 或 No, I don't." },
+      { t:"我喜欢小动物", m:"说一说你喜欢哪种小动物。",
+        b:[["I like","我喜欢"]], a:[[".",""]], zb:"我喜欢", za:"。",
+        opts:[["cats","猫"],["dogs","狗"],["birds","鸟"],["rabbits","兔子"]],
+        tip:"小发现：喜欢一类动物，词尾要加 s：cat → cats，dog → dogs。加了 s 表示「好多只」。" } ],
+    [ { t:"你喜欢吃……吗？", m:"问朋友喜不喜欢吃某种水果。",
+        b:[["Do you like","你喜欢"]], a:[["?","吗"]], zb:"你喜欢", za:"吗？",
+        opts:[["apples","苹果"],["bananas","香蕉"],["grapes","葡萄"],["oranges","橙子"]],
+        ans:"Yes, I do. / No, I don't. I like bananas.（喜欢。/ 不喜欢，我喜欢香蕉。）",
+        tip:"小发现：水果后面加了 s（apples），表示这一类水果，不只是一个。" },
+      { t:"我看见了……", m:"看见什么，就这样说出来。",
+        b:[["I see","我看见"]], a:[[".",""]], zb:"我看见", za:"。",
+        opts:[["an apple","一个苹果"],["a banana","一根香蕉"],["grapes","葡萄"],["an orange","一个橙子"]],
+        tip:"小发现：「一个」有两种说法：a banana，an apple。词以 a、e、i、o、u 开头时用 an。" } ],
+    [ { t:"它是什么颜色？", m:"指着一样东西，问它是什么颜色，再回答出来。",
+        b:[["What colour is it? It's","它是什么颜色？它是"]], a:[[".",""]], zb:"它是什么颜色？它是", za:"色的。",
+        opts:[["orange","橙"],["red","红"],["blue","蓝"],["green","绿"],["yellow","黄"]],
+        tip:"小发现：It's 就是 It is 的缩写，「它是」。colour 是「颜色」。" },
+      { t:"我们画……的花吧", m:"邀请朋友一起画画，说好画什么颜色的花。",
+        b:[["Let's draw some","我们画一些"]], a:[["flowers.","花吧"]], zb:"我们画一些", za:"色的花吧。",
+        opts:[["red","红"],["pink","粉红"],["blue","蓝"],["purple","紫"]],
+        tip:"小发现：Let's 是「让我们……吧」，邀请别人一起做事时用。flowers 加了 s，是好几朵花。" } ],
+    [ { t:"你几岁了？", m:"问朋友的年龄，再说出自己的年龄。",
+        b:[["How old are you? I'm","你几岁了？我"]], a:[["years old.","岁了"]], zb:"你几岁了？我", za:"岁了。",
+        opts:[["five","五"],["six","六"],["seven","七"],["eight","八"],["nine","九"]],
+        tip:"小发现：问年龄用 How old are you? 回答 I'm … years old. are 是跟 you 做朋友的。" },
+      { t:"有几个苹果？", m:"数一数东西有几个，问一问、答一答。",
+        b:[["How many apples?","有几个苹果？"]], a:[[".",""]], zb:"有几个苹果？", za:"个。",
+        opts:[["Two","两"],["Three","三"],["Five","五"],["Ten","十"]],
+        tip:"小发现：问数量用 How many …? 后面的词要加 s：How many apples?（几个苹果）" } ]
+  ],
+  old: [
+    [ { t:"介绍自己", m:"跟别人打招呼时，告诉他你叫什么名字。",
+        b:[["Hello, I'm","你好，我是"]], a:[[".",""]], zb:"你好，我是", za:"。",
+        opts:[["Wu Binbin","吴斌斌"],["Sarah","萨拉"],["John","约翰"],["Mike","迈克"]],
+        ans:"What's your name? — My name's John.（你叫什么名字？— 我叫约翰。）",
+        tip:"小发现：I'm 就是 I am 的缩写，意思是「我是」。说自己时用 am：I am …" },
+      { t:"我有一件文具", m:"说一说你的书包里有什么学习用品。",
+        b:[["I have","我有"]], a:[[".",""]], zb:"我有", za:"。",
+        opts:[["a ruler","一把尺子"],["an eraser","一块橡皮"],["a pen","一支钢笔"],["a book","一本书"],["a pencil","一支铅笔"]],
+        tip:"小发现：「一个」有两种说法：a ruler，an eraser。词以 a、e、i、o、u 开头时用 an。" } ],
+    [ { t:"早上好，下午好", m:"见到老师，按时间打招呼：早上说 morning，下午说 afternoon。",
+        b:[], a:[[", Miss Green.","，格林老师"]], zb:"", za:"，格林老师。",
+        opts:[["Good morning","早上好"],["Good afternoon","下午好"]],
+        ans:"Nice to meet you. — Nice to meet you, too.（见到你很高兴。— 我也很高兴。）",
+        tip:"小发现：morning 是上午，afternoon 是下午。打招呼前先看看现在是上午还是下午。" },
+      { t:"我看见一种颜色", m:"看见什么颜色，就大声说出来。",
+        b:[["I see","我看见"]], a:[[".",""]], zb:"我看见", za:"色。",
+        opts:[["red","红"],["green","绿"],["yellow","黄"],["blue","蓝"],["white","白"]],
+        tip:"小发现：颜色词放在 I see 后面，句子就完整了：I see red.（我看见红色。）" } ],
+    [ { t:"你好吗？", m:"关心朋友时问一问，再说说自己怎么样。",
+        b:[["How are you? I'm","你好吗？我"]], a:[[", thank you.","，谢谢你"]], zb:"你好吗？我", za:"，谢谢你。",
+        opts:[["fine","很好"],["very well","非常好"]],
+        tip:"小发现：are 是跟 you 做朋友的：How are you? 说自己时换成 am：I'm fine." },
+      { t:"这是我的身体部位", m:"指着自己的身体，介绍这是哪里。",
+        b:[["This is","这是"],["my","我的"]], a:[[".",""]], zb:"这是我的", za:"。",
+        opts:[["face","脸"],["nose","鼻子"],["eye","眼睛"],["mouth","嘴"],["hand","手"]],
+        tip:"小发现：this 是「这个」，指离自己近的东西。my 是「我的」。" } ],
+    [ { t:"这是什么？", m:"指着近处的小动物，问它是什么，再回答。",
+        b:[["What's this? It's","这是什么？它是"]], a:[[".",""]], zb:"这是什么？它是", za:"。",
+        opts:[["a duck","一只鸭子"],["a cat","一只猫"],["a dog","一只狗"],["a pig","一只猪"]],
+        tip:"小发现：this 指近处的东西。It's 就是 It is 的缩写，「它是」。" },
+      { t:"那是什么？", m:"指着远处的小动物，这样问。",
+        b:[["What's that? It's","那是什么？它是"]], a:[[".",""]], zb:"那是什么？它是", za:"。",
+        opts:[["a panda","一只大熊猫"],["a tiger","一只老虎"],["a monkey","一只猴子"],["an elephant","一头大象"]],
+        tip:"小发现：that 指远处的东西，this 指近处的。elephant 以 e 开头，所以用 an。" } ],
+    [ { t:"我想要一些……", m:"想吃或想喝什么，礼貌地这样说。",
+        b:[["I'd like some","我想要一些"]], a:[[", please.","，请"]], zb:"请给我一些", za:"。",
+        opts:[["juice","果汁"],["milk","牛奶"],["bread","面包"],["cake","蛋糕"]],
+        ans:"Here you are. — Thank you.（给你。— 谢谢你。）",
+        tip:"小发现：some 是「一些」，放在 juice、milk 这些吃的喝的前面。最后加 please 更有礼貌。" },
+      { t:"我可以要一些……吗？", m:"想要水或果汁时，先问一问可不可以。",
+        b:[["Can I have some","我可以要一些"]], a:[[", please?","吗，请"]], zb:"请给我一些", za:"好吗？",
+        opts:[["water","水"],["juice","果汁"],["milk","牛奶"],["bread","面包"]],
+        ans:"Here you are.（给你。）",
+        tip:"小发现：Can I have …? 是「我可以要……吗？」，问完别忘了说 Thank you." } ],
+    [ { t:"你几岁了？", m:"过生日时，问一问朋友几岁了。",
+        b:[["How old are you? I'm","你几岁了？我"]], a:[["years old.","岁了"]], zb:"你几岁了？我", za:"岁了。",
+        opts:[["six","六"],["seven","七"],["eight","八"],["five","五"],["nine","九"]],
+        ans:"Happy birthday!（生日快乐！）",
+        tip:"小发现：问年龄用 How old are you? 回答 I'm … years old. are 跟 you，am 跟 I。" },
+      { t:"你要几个盘子？", m:"数一数需要几个盘子，问一问、答一答。",
+        b:[["How many plates?","你要几个盘子？"]], a:[[".",""]], zb:"你要几个盘子？", za:"个。",
+        opts:[["Five","五"],["Three","三"],["Two","两"],["Ten","十"]],
+        tip:"小发现：问数量用 How many …? 后面的词要加 s：plates 是好几个盘子。" } ]
+  ]
 };
 </script>
 <script>
@@ -785,7 +1073,7 @@ function clearReadHighlight(){
 }
 
 /* ---------- 页面切换 ---------- */
-var VIEWS=["home","units","read","dict-setup","dict-run","dict-answer","flash","photo"];
+var VIEWS=["home","units","read","dict-setup","dict-run","dict-answer","flash","photo","grammar"];
 /* 机甲素材池：功能卡、子页小图、奖励画面每次打开洗牌轮换，不重复 */
 var MECHA=["assets/card-read.svg","assets/card-dict.svg","assets/card-flash.svg",
   "assets/mecha-tyrant.svg","assets/mecha-savannard.svg","assets/mecha-bloodwing.svg",
@@ -796,7 +1084,7 @@ var mechaDeck=shuffle(MECHA);
 function randomMecha(){ return MECHA[Math.floor(Math.random()*MECHA.length)]; }
 document.querySelectorAll(".mode-img").forEach(function(img,i){ img.src=mechaDeck[i]; });
 document.querySelectorAll(".topbar-mecha").forEach(function(img,i){
-  img.setAttribute("data-src", mechaDeck[4+i]);
+  img.setAttribute("data-src", mechaDeck[5+i]);
 });
 function show(name){
   stopSpeaking(); stopDictTimer();
@@ -806,7 +1094,10 @@ function show(name){
   window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-back]").forEach(function(b){
-  b.addEventListener("click",function(){ show(b.getAttribute("data-back")==="units" ? "units" : "home"); });
+  b.addEventListener("click",function(){
+    if(b.getAttribute("data-back")==="units"){ renderUnits(); show("units"); }
+    else show("home");
+  });
 });
 
 /* ---------- 首页 ---------- */
@@ -822,7 +1113,7 @@ document.querySelectorAll("#editionSeg button").forEach(function(b){
     state.edition=b.getAttribute("data-edition"); store("eng-edition",state.edition); renderHome();
   });
 });
-var MODE_TITLES={ read:["带读课文","选今天要读的单元"], dict:["报听写","选要听写的单元"], flash:["背单词","选要背的单元"] };
+var MODE_TITLES={ read:["带读课文","选今天要读的单元"], dict:["报听写","选要听写的单元"], flash:["背单词","选要背的单元"], grammar:["学语法","选单元，看这个单元要学的句型"] };
 document.querySelectorAll(".mode-btn").forEach(function(b){
   b.addEventListener("click",function(){
     var m=b.getAttribute("data-mode");
@@ -832,15 +1123,22 @@ document.querySelectorAll(".mode-btn").forEach(function(b){
 });
 function renderUnits(){
   $("unitsTitle").textContent=MODE_TITLES[state.mode][0];
-  $("unitsSub").textContent=MODE_TITLES[state.mode][1]+" · "+book().desc;
+  $("unitsSub").textContent=MODE_TITLES[state.mode][1]+" · "+(state.mode==="grammar" ? (state.edition==="new"?"2024 新版":"旧版") : book().desc);
   var html="";
   book().units.forEach(function(u,i){
+    var badge, extra="";
+    if(state.mode==="grammar"){
+      badge="★ "+gramUnitStars(i)+" / 8";
+      extra='<br><span class="u-zh">句型：'+GRAMMAR[state.edition][i].map(function(p){return esc(p.t);}).join(" · ")+'</span>';
+    }else{
+      badge=u.words.length+" 个词";
+    }
     html+='<button type="button" class="unit-btn" data-unit="'+i+'">'
       +'<img class="unit-img" src="assets/unit-'+(i+1)+'.svg" alt="" loading="lazy" decoding="async" />'
       +'<span><span class="u-no">Unit '+(i+1)+'</span><br>'
       +'<span class="u-en en">'+esc(u.title)+'</span><br>'
-      +'<span class="u-zh">'+esc(u.zh)+'</span></span>'
-      +'<span class="u-count">'+u.words.length+' 个词</span></button>';
+      +'<span class="u-zh">'+esc(u.zh)+'</span>'+extra+'</span>'
+      +'<span class="u-count">'+badge+'</span></button>';
   });
   $("unitList").innerHTML=html;
   document.querySelectorAll(".unit-btn").forEach(function(b){
@@ -849,6 +1147,7 @@ function renderUnits(){
       if(state.mode==="read") openRead();
       else if(state.mode==="dict") openDictSetup(unit().words, unitLabel(unit(),state.unitIdx));
       else if(state.mode==="flash") openFlash();
+      else if(state.mode==="grammar") openGrammar();
     });
   });
 }
@@ -1360,6 +1659,249 @@ $("photoDictBtn").addEventListener("click",function(){
   }
   openDictSetup(result.words, "拍照的词（"+result.words.length+" 个）", true, note);
 });
+
+/* ---------- 学语法 ---------- */
+var gram={ patIdx:0, optIdx:0, puzzle:null, quiz:null };
+function gramPatterns(){ return GRAMMAR[state.edition][state.unitIdx]; }
+function gramPat(){ return gramPatterns()[gram.patIdx]; }
+function gramProgress(){
+  try{ return JSON.parse(store("eng-grammar-v1")||"{}"); }catch(e){ return {}; }
+}
+function gramKey(unitIdx,patIdx){ return state.edition+"-"+unitIdx+"-"+patIdx; }
+function gramPatStars(unitIdx,patIdx){
+  var r=gramProgress()[gramKey(unitIdx,patIdx)]||{};
+  return (r.puzzle?1:0)+(r.quiz||0);
+}
+function gramUnitStars(unitIdx){
+  return gramPatStars(unitIdx,0)+gramPatStars(unitIdx,1);
+}
+function gramSave(field,value){
+  var all=gramProgress(), k=gramKey(state.unitIdx,gram.patIdx);
+  all[k]=all[k]||{};
+  if(field==="quiz") all[k].quiz=Math.max(all[k].quiz||0,value);
+  else all[k][field]=value;
+  store("eng-grammar-v1",JSON.stringify(all));
+}
+function gramSentence(pat,opt){
+  var blocks=pat.b.map(function(b){ return [b[0],b[1],false]; })
+    .concat([[opt[0],opt[1],true]])
+    .concat(pat.a.map(function(b){ return [b[0],b[1],false]; }));
+  var en=blocks.map(function(b){ return b[0]; }).join(" ")
+    .replace(/\s+([.?!,,])/g,"$1").replace(/\s+/g," ").trim();
+  return { en:en, zh:pat.zb+opt[1]+pat.za, blocks:blocks };
+}
+function gramCurrent(){ return gramSentence(gramPat(), gramPat().opts[gram.optIdx]); }
+function openGrammar(){
+  gram.patIdx=0; gram.optIdx=0;
+  $("gramTitle").textContent="学语法 · "+unitLabel(unit(),state.unitIdx);
+  renderGrammar();
+  show("grammar");
+}
+$("readGrammarBtn").addEventListener("click",function(){ state.mode="grammar"; openGrammar(); });
+function renderGrammar(){
+  var pat=gramPat(), cur=gramCurrent();
+  $("gramStars").textContent="★ 本单元星星 "+gramUnitStars(state.unitIdx)+" / 8";
+  var ph="";
+  gramPatterns().forEach(function(p,i){
+    var st=gramPatStars(state.unitIdx,i), stars="";
+    for(var j=0;j<4;j++) stars+= j<st ? "★" : "☆";
+    ph+='<button type="button" class="pat-btn'+(i===gram.patIdx?" on":"")+'" data-pat="'+i+'">'
+      +'<span class="p-no">句型 '+(i+1)+'</span><span class="p-t">'+esc(p.t)+'</span>'
+      +'<span class="p-star">'+stars+'</span></button>';
+  });
+  $("gramPatterns").innerHTML=ph;
+  document.querySelectorAll("[data-pat]").forEach(function(b){
+    b.addEventListener("click",function(){
+      gram.patIdx=+b.getAttribute("data-pat"); gram.optIdx=0;
+      renderGrammar(); window.scrollTo(0,0);
+    });
+  });
+  $("gramPatTitle").textContent="句型："+pat.t;
+  $("gramMean").textContent=pat.m;
+  var bh="";
+  cur.blocks.forEach(function(b,i){
+    if(!b[0].trim() || /^[.?!,,]+$/.test(b[0].trim())) return;
+    var cls=b[2] ? "slot" : ("c"+(i%3));
+    bh+='<button type="button" class="g-block '+cls+'" data-block="'+i+'">'
+      +'<span class="g-en en">'+esc(b[0])+'</span>'
+      +(b[1]?'<span class="g-zh">'+esc(b[1])+'</span>':"")
+      +'</button>';
+  });
+  $("gramBlocks").innerHTML=bh;
+  document.querySelectorAll("[data-block]").forEach(function(el){
+    el.addEventListener("click",function(){
+      speak(cur.blocks[+el.getAttribute("data-block")][0].replace(/[.?!,,]/g,""));
+    });
+  });
+  $("gramSentence").textContent=cur.en;
+  $("gramZh").textContent=cur.zh;
+  var ansBtn=$("gramAnswer");
+  if(pat.ans){ ansBtn.textContent="🔊 这样回答："+pat.ans; ansBtn.classList.remove("hidden"); }
+  else ansBtn.classList.add("hidden");
+  $("gramTip").textContent="💡 "+pat.tip;
+  var oh="";
+  pat.opts.forEach(function(o,i){
+    oh+='<button type="button" class="opt-chip'+(i===gram.optIdx?" on":"")+'" data-opt="'+i+'">'
+      +'<span class="c-en en">'+esc(o[0])+'</span><span class="c-zh">'+esc(o[1])+'</span></button>';
+  });
+  $("gramOpts").innerHTML=oh;
+  document.querySelectorAll("[data-opt]").forEach(function(b){
+    b.addEventListener("click",function(){
+      gram.optIdx=+b.getAttribute("data-opt");
+      renderGrammar();
+      speak(gramCurrent().en);
+    });
+  });
+  startPuzzle();
+  startQuiz();
+}
+$("gramSpeakBtn").addEventListener("click",function(){ speak(gramCurrent().en); });
+$("gramAnswer").addEventListener("click",function(){
+  var pat=gramPat(); if(!pat.ans) return;
+  speak(pat.ans.split("（")[0].replace(/\//g," "));
+});
+
+/* 第 2 关：拼句子 */
+function startPuzzle(){
+  var tokens=gramCurrent().en.split(" ");
+  var pool=shuffle(tokens.map(function(t,i){ return {t:t,id:i}; }));
+  var guard=0;
+  while(tokens.length>1 && pool.map(function(x){return x.t;}).join(" ")===tokens.join(" ") && guard++<8){
+    pool=shuffle(pool);
+  }
+  gram.puzzle={ tokens:tokens, pool:pool, placed:[], wrongs:0, done:false };
+  $("puzzleReward").classList.add("hidden");
+  renderPuzzle("");
+}
+function renderPuzzle(msg,good){
+  var pz=gram.puzzle;
+  var bh=pz.placed.length
+    ? pz.placed.map(function(t){ return '<span class="p-word placed en">'+esc(t)+'</span>'; }).join("")
+    : '<span class="empty-tip">点下面的词块，拼到这里来 👇</span>';
+  $("puzzleBuilt").innerHTML=bh;
+  $("puzzlePool").innerHTML=pz.pool.map(function(x){
+    var used=pz.placedIds && pz.placedIds.indexOf(x.id)>=0;
+    return '<button type="button" class="p-word en'+(used?" used":"")+'" data-pid="'+x.id+'">'+esc(x.t)+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-pid]").forEach(function(b){
+    b.addEventListener("click",function(){ puzzleTap(+b.getAttribute("data-pid"),b); });
+  });
+  var m=$("puzzleMsg"); m.textContent=msg||""; m.classList.toggle("good",!!good);
+}
+function puzzleTap(id,el){
+  var pz=gram.puzzle;
+  if(pz.done) return;
+  pz.placedIds=pz.placedIds||[];
+  var item=pz.pool.filter(function(x){ return x.id===id; })[0];
+  var expected=pz.tokens[pz.placed.length];
+  if(item.t===expected){
+    pz.placed.push(item.t); pz.placedIds.push(id); pz.wrongs=0;
+    if(pz.placed.length>=pz.tokens.length){
+      pz.done=true;
+      gramSave("puzzle",1);
+      var reward=$("puzzleReward"); reward.src=randomMecha(); reward.classList.remove("hidden");
+      renderPuzzle("🎉 拼对啦！得一颗星星 ⭐ 跟着机甲一起大声读一遍！",true);
+      speak(gramCurrent().en);
+      refreshGramStars();
+    }else{
+      renderPuzzle("对啦，继续下一个！",true);
+      speak(item.t.replace(/[.?!,,]/g,""));
+    }
+  }else{
+    pz.wrongs++;
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    var hint=pz.wrongs>=2
+      ? "提示一下：下一个词是「"+expected.replace(/[.?!,,]/g,"")+"」，找找看！"
+      : "还不是它哦，想一想这句话怎么说，再试一次。";
+    var m=$("puzzleMsg"); m.textContent=hint; m.classList.remove("good");
+  }
+}
+$("puzzleResetBtn").addEventListener("click",function(){ startPuzzle(); });
+$("puzzleHearBtn").addEventListener("click",function(){ speak(gramCurrent().en); });
+function refreshGramStars(){
+  $("gramStars").textContent="★ 本单元星星 "+gramUnitStars(state.unitIdx)+" / 8";
+  document.querySelectorAll("[data-pat]").forEach(function(b,i){
+    var st=gramPatStars(state.unitIdx,i), stars="";
+    for(var j=0;j<4;j++) stars+= j<st ? "★" : "☆";
+    var el=b.querySelector(".p-star"); if(el) el.textContent=stars;
+  });
+}
+
+/* 第 3 关：选一选（听音选句 / 看中文选英文，共 3 题） */
+function startQuiz(){
+  gram.quiz={ idx:0, score:0, answered:false, target:null, options:[] };
+  $("quizReward").classList.add("hidden");
+  nextQuizQuestion();
+}
+function nextQuizQuestion(){
+  var pat=gramPat(), q=gram.quiz;
+  q.answered=false;
+  var order=shuffle(pat.opts.map(function(o,i){ return i; }));
+  q.target=order[0];
+  q.options=shuffle(order.slice(0,Math.min(3,pat.opts.length)));
+  q.type=q.idx%2===0 ? "listen" : "zh";
+  var targetSent=gramSentence(pat,pat.opts[q.target]);
+  $("quizProgress").textContent="第 "+(q.idx+1)+" 题 / 共 3 题 · 已答对 "+q.score+" 题，答对一题得一颗星星。";
+  $("quizQ").textContent = q.type==="listen"
+    ? "👂 听一听，选出你听到的那句话："
+    : "👀 这句话用英语怎么说？「"+targetSent.zh+"」";
+  $("quizHearRow").classList.toggle("hidden", q.type!=="listen");
+  $("quizOpts").innerHTML=q.options.map(function(oi){
+    return '<button type="button" class="quiz-opt en" data-qopt="'+oi+'">'+esc(gramSentence(pat,pat.opts[oi]).en)+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-qopt]").forEach(function(b){
+    b.addEventListener("click",function(){ quizTap(+b.getAttribute("data-qopt"),b); });
+  });
+  $("quizMsg").textContent=""; $("quizMsg").classList.remove("good");
+  $("quizNextRow").classList.add("hidden");
+  $("quizNextBtn").classList.remove("hidden");
+  $("quizAgainBtn").classList.add("hidden");
+  if(q.type==="listen") setTimeout(function(){ speak(targetSent.en); },350);
+}
+function quizTap(oi,el){
+  var pat=gramPat(), q=gram.quiz;
+  if(q.answered) return;
+  if(oi===q.target){
+    q.answered=true; q.score++;
+    el.classList.add("right");
+    var m=$("quizMsg"); m.textContent="🎉 答对啦！得一颗星星 ⭐"; m.classList.add("good");
+    speak(gramSentence(pat,pat.opts[oi]).en);
+    $("quizNextRow").classList.remove("hidden");
+    $("quizNextBtn").textContent=q.idx>=2 ? "看成绩 🏆" : "下一题 →";
+  }else{
+    el.classList.add("wrong","shake");
+    var m2=$("quizMsg");
+    m2.textContent=q.type==="listen"
+      ? "不对哦，再点「听题目」听一遍，慢慢选。"
+      : "不对哦，想一想橙色的词应该换成哪个，再试一次。";
+    m2.classList.remove("good");
+    speak(gramSentence(pat,pat.opts[oi]).en);
+  }
+}
+$("quizHearBtn").addEventListener("click",function(){
+  var pat=gramPat(), q=gram.quiz;
+  speak(gramSentence(pat,pat.opts[q.target]).en);
+});
+$("quizNextBtn").addEventListener("click",function(){
+  var q=gram.quiz;
+  if(q.idx>=2){
+    gramSave("quiz",q.score);
+    refreshGramStars();
+    $("quizProgress").textContent="这一轮答对了 "+q.score+" / 3 题。";
+    $("quizQ").textContent=q.score===3 ? "🏆 全对！这个句型你学会啦！" : "练完啦，再练一轮会更熟！";
+    $("quizHearRow").classList.add("hidden");
+    $("quizOpts").innerHTML="";
+    var m=$("quizMsg");
+    m.textContent="⭐ 这个句型现在有 "+gramPatStars(state.unitIdx,gram.patIdx)+" / 4 颗星星。";
+    m.classList.add("good");
+    var reward=$("quizReward"); reward.src=randomMecha(); reward.classList.remove("hidden");
+    $("quizNextBtn").classList.add("hidden");
+    $("quizAgainBtn").classList.remove("hidden");
+    return;
+  }
+  q.idx++; nextQuizQuestion();
+});
+$("quizAgainBtn").addEventListener("click",function(){ startQuiz(); });
 
 /* ---------- 启动 ---------- */
 renderHome();
