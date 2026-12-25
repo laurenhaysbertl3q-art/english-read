@@ -1014,24 +1014,50 @@ function book(){ return BOOKS[state.edition]; }
 function unit(){ return book().units[state.unitIdx]; }
 function unitLabel(u,i){ return "Unit "+(i+1)+" "+u.title; }
 
-/* ---------- 发音 ---------- */
+/* ---------- 发音：优先标准美式/英式高质量语音，语速放慢适合跟读 ---------- */
 var enVoice=null;
+function voiceScore(v){
+  var lang=(v.lang||"").replace("_","-"), name=(v.name||"").toLowerCase();
+  if(!/^en(-|$)/i.test(lang)) return -999;
+  /* 避开怪异/搞怪音色和老式机械音 */
+  if(/zarvox|trinoids|whisper|bad news|good news|bells|boing|bubbles|cellos|deranged|hysterical|pipe organ|eloquence|novelty|princess|junior|albert|ralph|bruce|agnes|vicki|victoria|fred|kathy|grandma|grandpa|rocko|sandy|shelley|eddy|flo|reed/.test(name)) return -999;
+  var s=0;
+  if(/^en-us/i.test(lang)) s+=100;
+  else if(/^en-gb/i.test(lang)) s+=88;
+  else if(/^en-(au|ca|ie|nz)/i.test(lang)) s+=45;
+  else s+=20;
+  /* 高质量标记：神经网络/自然/增强版语音最标准清晰 */
+  if(/natural|neural|premium|enhanced|wavenet|studio/.test(name)) s+=70;
+  /* 各平台公认的标准清晰音色 */
+  if(/samantha|aria|jenny|ana|michelle|sonia|libby|serena|google us english|google uk english/.test(name)) s+=55;
+  else if(/\balex\b|\bguy\b|christopher|\beric\b|\bryan\b|\bdaniel\b|\bkate\b|\bzira\b|\bdavid\b|\bmark\b|microsoft.*english/.test(name)) s+=40;
+  if(/female|woman/.test(name)) s+=6;
+  if(/compact/.test(name)) s-=45; /* 低码率压缩音，含糊 */
+  if(v.localService) s+=4; /* 本地语音更稳，不依赖网络 */
+  if(v.default) s+=3;
+  return s;
+}
 function pickVoice(){
   if(!("speechSynthesis" in window)) return;
   var vs=speechSynthesis.getVoices();
-  enVoice = vs.filter(function(v){return /^en[-_]US/i.test(v.lang);})[0]
-         || vs.filter(function(v){return /^en[-_]GB/i.test(v.lang);})[0]
-         || vs.filter(function(v){return /^en/i.test(v.lang);})[0] || null;
+  var best=null, bestScore=-999;
+  for(var i=0;i<vs.length;i++){
+    var sc=voiceScore(vs[i]);
+    if(sc>bestScore){ bestScore=sc; best=vs[i]; }
+  }
+  enVoice = bestScore>-999 ? best : null;
 }
 if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
-function rate(){ return state.speed==="slow" ? 0.62 : 0.88; }
+/* 正常档约 0.8、慢速档约 0.6：三年级跟读不赶 */
+function rate(){ return state.speed==="slow" ? 0.6 : 0.8; }
 var speakToken=0;
 function speakOnce(text, r){
   return new Promise(function(resolve){
     if(!("speechSynthesis" in window)){ resolve(); return; }
+    if(!enVoice) pickVoice(); /* 语音列表常异步加载，读之前再挑一次 */
     var u=new SpeechSynthesisUtterance(text);
-    u.lang="en-US"; if(enVoice) u.voice=enVoice;
-    u.rate=r||rate(); u.pitch=1.05;
+    u.lang=enVoice ? enVoice.lang : "en-US"; if(enVoice) u.voice=enVoice;
+    u.rate=r||rate(); u.pitch=1; u.volume=1;
     var done=false;
     function fin(){ if(!done){ done=true; resolve(); } }
     u.onend=fin; u.onerror=fin;
@@ -1062,7 +1088,7 @@ function readSequence(items, onDone){
     if(it.el){ it.el.classList.add("playing"); it.el.scrollIntoView({block:"nearest",behavior:"smooth"}); }
     speakOnce(it.text).then(function(){
       if(token!==speakToken) return;
-      setTimeout(next, 450);
+      setTimeout(next, 650); /* 连读之间留跟读停顿 */
     });
   }
   next();
@@ -1273,12 +1299,13 @@ function dictSpeakCurrent(){
   var token=++speakToken;
   if("speechSynthesis" in window) speechSynthesis.cancel();
   dict.speaking=true;
-  var p=speakOnce(word);
+  /* 听写比跟读再慢一点，听清每个音再写 */
+  var p=speakOnce(word, Math.max(0.5, rate()-0.08));
   if(state.dictSpell==="yes"){
     p=p.then(function(){
       if(token!==speakToken) return;
       var letters=word.replace(/[^A-Za-z]/g,"").split("").join(", ");
-      return speakOnce(letters, 0.75);
+      return speakOnce(letters, state.speed==="slow" ? 0.55 : 0.65);
     });
   }
   p.then(function(){
