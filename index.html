@@ -368,8 +368,10 @@
   }
   .hero-swap{
     position:absolute; right:12px; bottom:12px; z-index:2; min-height:40px;
-    padding:6px 14px; border-radius:999px; font-size:14px; font-weight:800;
-    background:rgba(10,8,32,.72); color:#ffd640; border:2px solid rgba(255,214,64,.75);
+    padding:6px 13px; border-radius:999px; font-size:14px; font-weight:800;
+    background:rgba(10,8,32,.26); color:#ffe27a; border:1.5px solid rgba(255,214,64,.55);
+    text-shadow:0 1px 5px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
   }
   .home-head::after{display:none;}
   .home-head h1{max-width:64%;}
@@ -539,27 +541,27 @@
     </div>
     <div class="mode-grid">
       <button type="button" class="mode-btn" data-mode="read">
-        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
+        <img class="mode-img" src="assets/home-read.svg" alt="炫卡斗士机甲" width="638" height="356" />
         <span class="t">带读课文</span>
         <span class="d">点单词、点句子就读</span>
       </button>
       <button type="button" class="mode-btn" data-mode="dict">
-        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
+        <img class="mode-img" src="assets/home-dict.svg" alt="炫卡斗士机甲" width="638" height="357" />
         <span class="t">报听写</span>
         <span class="d">自动读词，写完对答案</span>
       </button>
       <button type="button" class="mode-btn" data-mode="flash">
-        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
+        <img class="mode-img" src="assets/home-flash.svg" alt="炫卡斗士机甲" width="638" height="356" />
         <span class="t">背单词</span>
         <span class="d">翻卡片，不会的反复练</span>
       </button>
       <button type="button" class="mode-btn" data-mode="photo">
-        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
+        <img class="mode-img" src="assets/home-photo.svg" alt="炫卡斗士机甲" width="638" height="356" />
         <span class="t">拍照识别</span>
         <span class="d">拍课本外的英文也能读</span>
       </button>
       <button type="button" class="mode-btn wide" data-mode="grammar">
-        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
+        <img class="mode-img" src="assets/home-grammar.svg" alt="炫卡斗士机甲" width="638" height="356" />
         <span class="txt">
           <span class="t">学语法 ⭐</span>
           <span class="d">每个单元两个句型：换词读、拼句子、选一选，攒星星</span>
@@ -1082,7 +1084,7 @@ var MECHA=["assets/card-read.svg","assets/card-dict.svg","assets/card-flash.svg"
   "assets/mecha-poster3.svg","assets/mecha-bluecop.svg","assets/mecha-combined.svg","assets/mecha-boy.svg"];
 var mechaDeck=shuffle(MECHA);
 function randomMecha(){ return MECHA[Math.floor(Math.random()*MECHA.length)]; }
-document.querySelectorAll(".mode-img").forEach(function(img,i){ img.src=mechaDeck[i]; });
+/* 首页五分类固定同套英文名特写图（home-*.jpg），不再洗牌混排 */
 document.querySelectorAll(".topbar-mecha").forEach(function(img,i){
   img.setAttribute("data-src", mechaDeck[5+i]);
 });
