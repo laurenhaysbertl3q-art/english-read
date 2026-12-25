@@ -44,8 +44,6 @@
   .home-head{padding:10px 2px 4px;}
   .home-head h1{font-size:30px; margin:0 0 4px; color:var(--primary-d); letter-spacing:.5px;}
   .home-head p{margin:0; color:var(--muted); font-size:16px;}
-  .edition-row{display:flex; align-items:center; gap:10px; margin:16px 0 4px; flex-wrap:wrap;}
-  .edition-row .label{font-size:15px; color:var(--muted);}
   .seg{display:inline-flex; background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:4px;}
   .seg button{min-height:40px; padding:6px 18px; border-radius:999px; font-size:16px; color:var(--muted);}
   .seg button.on{background:var(--primary); color:#fff; font-weight:700;}
@@ -60,8 +58,6 @@
   .mode-btn .d{font-size:14px; color:var(--muted);}
   .mode-btn.wide{grid-column:1 / -1; min-height:104px; flex-direction:row; gap:16px; text-align:left; justify-content:flex-start; padding-left:24px;}
   .mode-btn.wide .txt{display:flex; flex-direction:column; gap:2px;}
-  .home-note{margin-top:20px; background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:14px 16px; font-size:15px; color:var(--muted);}
-  .home-note b{color:var(--ink);}
 
   /* 子页面头 */
   .topbar{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
@@ -255,7 +251,6 @@
     background:linear-gradient(145deg, var(--primary-soft), var(--card2));
     border:2px solid var(--line); display:flex; align-items:center; justify-content:center;
   }
-  .home-note{border:2px dashed var(--line); background:var(--card);}
 
   .back-btn{border:3px solid var(--line); box-shadow:0 4px 0 rgba(39,49,143,.16);}
   .topbar h2{
@@ -517,7 +512,7 @@
     <div class="home-head">
       <span class="hero-badge">⚡ 炫卡斗士主题 · 能量满格</span>
       <h1>傅文硕学英语</h1>
-      <p id="editionDesc">人教版 PEP 三年级上册 · 2024 新版</p>
+      <p>人教版 PEP 三年级上册</p>
       <button type="button" class="hero-swap" id="heroSwapBtn">换一台机甲 ↻</button>
     </div>
     <script>
@@ -532,13 +527,6 @@
       setHero(heroIdx);
       document.getElementById("heroSwapBtn").addEventListener("click",function(){ setHero(heroIdx+1); });
     </script>
-    <div class="edition-row">
-      <span class="label">课本版本</span>
-      <div class="seg" id="editionSeg" role="group" aria-label="课本版本">
-        <button type="button" data-edition="new">新版</button>
-        <button type="button" data-edition="old">旧版</button>
-      </div>
-    </div>
     <div class="mode-grid">
       <button type="button" class="mode-btn" data-mode="read">
         <img class="mode-img" src="assets/home-read.svg" alt="炫卡斗士机甲" width="638" height="356" />
@@ -568,7 +556,6 @@
         </span>
       </button>
     </div>
-    <div class="home-note" id="editionNote"></div>
   </section>
 
   <!-- 选单元 -->
@@ -824,14 +811,11 @@
 </main>
 <script>
 "use strict";
-/* 课本数据：人教版 PEP 三年级上册。
-   新版 = 2024 年秋季启用的新教材（Unit 1 Making friends …）；
-   旧版 = 2012 版（Unit 1 Hello! …）。单词按课本单元词汇表，句子为课文重点句。 */
-var BOOKS = {
-  new: {
-    desc: "人教版 PEP 三年级上册 · 2024 新版",
-    note: "<b>对一下课本：</b>第一单元是 <b>Making friends</b> 就是新版，选上面「新版」；第一单元是 <b>Hello!</b> 就点「旧版」。选一次会记住，下次不用再选。",
-    units: [
+/* 课本数据：人教版 PEP 三年级上册（2024 年秋季启用的新教材，Unit 1 Making friends …）。
+   单词按课本单元词汇表，句子为课文重点句。 */
+var BOOK = {
+  desc: "人教版 PEP 三年级上册",
+  units: [
       { title:"Making friends", zh:"交朋友", icon:"🤝",
         words:[["name","名字"],["nice","美好的；友好的"],["ear","耳朵"],["hand","手"],["eye","眼睛"],["mouth","嘴"],["arm","胳膊"],["can","能；可以"],["share","分享"],["smile","微笑"],["listen","听；倾听"],["help","帮助"],["say","说"],["friend","朋友"],["good","好的"]],
         sents:[["Hello! I'm Mike Black.","你好！我是迈克·布莱克。"],["Hi! My name is Wu Binbin.","嗨！我的名字是吴斌斌。"],["Nice to meet you.","见到你很高兴。"],["Nice to meet you too.","见到你我也很高兴。"],["Wave your hand.","挥挥你的手。"],["We can share.","我们可以分享。"],["I listen.","我倾听。"],["I smile.","我微笑。"],["I help.","我帮助别人。"],["I share.","我分享。"],["Am I a good friend? Yes, I am.","我是好朋友吗？是的，我是。"]] },
@@ -850,39 +834,13 @@ var BOOKS = {
       { title:"Useful numbers", zh:"有用的数字", icon:"🔢",
         words:[["one","一"],["two","二"],["three","三"],["four","四"],["five","五"],["six","六"],["seven","七"],["eight","八"],["nine","九"],["ten","十"],["old","……岁的；旧的"],["year","年"],["o'clock","……点钟"],["cut","切"],["eat","吃"],["cake","蛋糕"]],
         sents:[["How old are you?","你几岁了？"],["I'm five years old.","我五岁了。"],["How many apples?","有几个苹果？"],["Two.","两个。"],["It's seven o'clock.","现在七点钟。"],["Jump! Jump! Jump! One, two, three!","跳！跳！跳！一、二、三！"],["One orange, two apples and three bananas.","一个橙子、两个苹果和三根香蕉。"],["Numbers are helpful.","数字很有用。"]] }
-    ]
-  },
-  old: {
-    desc: "人教版 PEP 三年级上册 · 旧版（2012 版）",
-    note: "<b>对一下课本：</b>第一单元是 <b>Hello!</b> 就是旧版，选上面「旧版」；第一单元是 <b>Making friends</b> 就点「新版」。选一次会记住，下次不用再选。",
-    units: [
-      { title:"Hello!", zh:"你好", icon:"👋",
-        words:[["hello","你好"],["hi","你好；嗨"],["goodbye","再见"],["ruler","尺子"],["pencil","铅笔"],["eraser","橡皮"],["crayon","蜡笔"],["bag","包；书包"],["pen","钢笔"],["pencil box","铅笔盒"],["book","书"],["no","不"],["your","你的；你们的"]],
-        sents:[["Hello, I'm Wu Binbin.","你好，我是吴斌斌。"],["Hi, I'm Sarah.","嗨，我是萨拉。"],["I have a ruler.","我有一把尺子。"],["I have an eraser.","我有一块橡皮。"],["What's your name?","你叫什么名字？"],["My name's John.","我的名字叫约翰。"],["Goodbye!","再见！"],["Bye, Miss White.","再见，白老师。"]] },
-      { title:"Colours", zh:"颜色", icon:"🌈",
-        words:[["red","红色"],["green","绿色"],["yellow","黄色"],["blue","蓝色"],["black","黑色"],["brown","棕色"],["white","白色"],["orange","橙色"],["OK","好；行"],["mum","妈妈"]],
-        sents:[["Good morning, Miss Green.","早上好，格林老师。"],["This is Miss Green.","这是格林老师。"],["I see red.","我看见红色。"],["Good afternoon, Wu Binbin.","下午好，吴斌斌。"],["Nice to meet you.","见到你很高兴。"],["Nice to meet you, too.","见到你我也很高兴。"],["Colour it brown!","把它涂成棕色吧！"]] },
-      { title:"Look at me!", zh:"看我", icon:"🙂",
-        words:[["face","脸"],["ear","耳朵"],["eye","眼睛"],["nose","鼻子"],["mouth","嘴"],["arm","胳膊"],["hand","手"],["head","头"],["body","身体"],["leg","腿"],["foot","脚"],["school","学校"]],
-        sents:[["How are you?","你好吗？"],["I'm fine, thank you.","我很好，谢谢你。"],["Very well, thanks.","很好，谢谢。"],["Let's go to school!","我们一起上学吧！"],["Look at me!","看我！"],["This is my face.","这是我的脸。"],["Let's make a puppet!","我们做个木偶吧！"],["Great!","太棒了！"]] },
-      { title:"We love animals", zh:"我们爱动物", icon:"🐼",
-        words:[["duck","鸭子"],["pig","猪"],["cat","猫"],["bear","熊"],["dog","狗"],["elephant","大象"],["monkey","猴子"],["bird","鸟"],["tiger","老虎"],["panda","大熊猫"],["zoo","动物园"],["funny","滑稽的；好笑的"]],
-        sents:[["What's this?","这是什么？"],["It's a duck.","是一只鸭子。"],["It's a dog.","是一只狗。"],["What's that?","那是什么？"],["It's a panda.","是一只大熊猫。"],["Cool! I like it.","酷！我喜欢它。"]] },
-      { title:"Let's eat!", zh:"我们吃东西吧", icon:"🍰",
-        words:[["bread","面包"],["juice","果汁"],["egg","蛋"],["milk","牛奶"],["water","水"],["cake","蛋糕"],["fish","鱼"],["rice","米饭"]],
-        sents:[["I'd like some juice, please.","请给我些果汁。"],["Here you are.","给你。"],["Have some bread.","吃点面包吧。"],["I'm hungry!","我饿了！"],["Can I have some water, please?","请给我些水好吗？"],["Thank you.","谢谢你。"],["You're welcome.","不用谢。"]] },
-      { title:"Happy birthday!", zh:"生日快乐", icon:"🎂",
-        words:[["one","一"],["two","二"],["three","三"],["four","四"],["five","五"],["six","六"],["seven","七"],["eight","八"],["nine","九"],["ten","十"],["brother","哥哥；弟弟"],["plate","盘子"]],
-        sents:[["This one, please.","请给我这个。"],["How many plates?","你要几个盘子？"],["Five.","五个。"],["Happy birthday!","生日快乐！"],["How old are you?","你几岁了？"],["I'm six years old.","我六岁了。"]] }
-    ]
-  }
+  ]
 };
 
 /* 语法数据：只做三年级上册课本里实际出现的句型，每单元 2 个。
    b=橙色词前面的固定块，a=后面的固定块，opts=可以换的橙色词（英文,中文），
    zb/za=中文句子的前半/后半，ans=配套的答句（点一下能听），tip=小发现（只讲最基础的一点）。 */
-var GRAMMAR = {
-  new: [
+var GRAMMAR = [
     [ { t:"介绍自己", m:"跟别人打招呼时，告诉他你叫什么名字。",
         b:[["Hello!","你好"],["I'm","我是"]], a:[[".",""]], zb:"你好！我是", za:"。",
         opts:[["Mike","迈克"],["Sarah","萨拉"],["Wu Binbin","吴斌斌"],["John","约翰"]],
@@ -935,63 +893,7 @@ var GRAMMAR = {
         b:[["How many apples?","有几个苹果？"]], a:[[".",""]], zb:"有几个苹果？", za:"个。",
         opts:[["Two","两"],["Three","三"],["Five","五"],["Ten","十"]],
         tip:"小发现：问数量用 How many …? 后面的词要加 s：How many apples?（几个苹果）" } ]
-  ],
-  old: [
-    [ { t:"介绍自己", m:"跟别人打招呼时，告诉他你叫什么名字。",
-        b:[["Hello, I'm","你好，我是"]], a:[[".",""]], zb:"你好，我是", za:"。",
-        opts:[["Wu Binbin","吴斌斌"],["Sarah","萨拉"],["John","约翰"],["Mike","迈克"]],
-        ans:"What's your name? — My name's John.（你叫什么名字？— 我叫约翰。）",
-        tip:"小发现：I'm 就是 I am 的缩写，意思是「我是」。说自己时用 am：I am …" },
-      { t:"我有一件文具", m:"说一说你的书包里有什么学习用品。",
-        b:[["I have","我有"]], a:[[".",""]], zb:"我有", za:"。",
-        opts:[["a ruler","一把尺子"],["an eraser","一块橡皮"],["a pen","一支钢笔"],["a book","一本书"],["a pencil","一支铅笔"]],
-        tip:"小发现：「一个」有两种说法：a ruler，an eraser。词以 a、e、i、o、u 开头时用 an。" } ],
-    [ { t:"早上好，下午好", m:"见到老师，按时间打招呼：早上说 morning，下午说 afternoon。",
-        b:[], a:[[", Miss Green.","，格林老师"]], zb:"", za:"，格林老师。",
-        opts:[["Good morning","早上好"],["Good afternoon","下午好"]],
-        ans:"Nice to meet you. — Nice to meet you, too.（见到你很高兴。— 我也很高兴。）",
-        tip:"小发现：morning 是上午，afternoon 是下午。打招呼前先看看现在是上午还是下午。" },
-      { t:"我看见一种颜色", m:"看见什么颜色，就大声说出来。",
-        b:[["I see","我看见"]], a:[[".",""]], zb:"我看见", za:"色。",
-        opts:[["red","红"],["green","绿"],["yellow","黄"],["blue","蓝"],["white","白"]],
-        tip:"小发现：颜色词放在 I see 后面，句子就完整了：I see red.（我看见红色。）" } ],
-    [ { t:"你好吗？", m:"关心朋友时问一问，再说说自己怎么样。",
-        b:[["How are you? I'm","你好吗？我"]], a:[[", thank you.","，谢谢你"]], zb:"你好吗？我", za:"，谢谢你。",
-        opts:[["fine","很好"],["very well","非常好"]],
-        tip:"小发现：are 是跟 you 做朋友的：How are you? 说自己时换成 am：I'm fine." },
-      { t:"这是我的身体部位", m:"指着自己的身体，介绍这是哪里。",
-        b:[["This is","这是"],["my","我的"]], a:[[".",""]], zb:"这是我的", za:"。",
-        opts:[["face","脸"],["nose","鼻子"],["eye","眼睛"],["mouth","嘴"],["hand","手"]],
-        tip:"小发现：this 是「这个」，指离自己近的东西。my 是「我的」。" } ],
-    [ { t:"这是什么？", m:"指着近处的小动物，问它是什么，再回答。",
-        b:[["What's this? It's","这是什么？它是"]], a:[[".",""]], zb:"这是什么？它是", za:"。",
-        opts:[["a duck","一只鸭子"],["a cat","一只猫"],["a dog","一只狗"],["a pig","一只猪"]],
-        tip:"小发现：this 指近处的东西。It's 就是 It is 的缩写，「它是」。" },
-      { t:"那是什么？", m:"指着远处的小动物，这样问。",
-        b:[["What's that? It's","那是什么？它是"]], a:[[".",""]], zb:"那是什么？它是", za:"。",
-        opts:[["a panda","一只大熊猫"],["a tiger","一只老虎"],["a monkey","一只猴子"],["an elephant","一头大象"]],
-        tip:"小发现：that 指远处的东西，this 指近处的。elephant 以 e 开头，所以用 an。" } ],
-    [ { t:"我想要一些……", m:"想吃或想喝什么，礼貌地这样说。",
-        b:[["I'd like some","我想要一些"]], a:[[", please.","，请"]], zb:"请给我一些", za:"。",
-        opts:[["juice","果汁"],["milk","牛奶"],["bread","面包"],["cake","蛋糕"]],
-        ans:"Here you are. — Thank you.（给你。— 谢谢你。）",
-        tip:"小发现：some 是「一些」，放在 juice、milk 这些吃的喝的前面。最后加 please 更有礼貌。" },
-      { t:"我可以要一些……吗？", m:"想要水或果汁时，先问一问可不可以。",
-        b:[["Can I have some","我可以要一些"]], a:[[", please?","吗，请"]], zb:"请给我一些", za:"好吗？",
-        opts:[["water","水"],["juice","果汁"],["milk","牛奶"],["bread","面包"]],
-        ans:"Here you are.（给你。）",
-        tip:"小发现：Can I have …? 是「我可以要……吗？」，问完别忘了说 Thank you." } ],
-    [ { t:"你几岁了？", m:"过生日时，问一问朋友几岁了。",
-        b:[["How old are you? I'm","你几岁了？我"]], a:[["years old.","岁了"]], zb:"你几岁了？我", za:"岁了。",
-        opts:[["six","六"],["seven","七"],["eight","八"],["five","五"],["nine","九"]],
-        ans:"Happy birthday!（生日快乐！）",
-        tip:"小发现：问年龄用 How old are you? 回答 I'm … years old. are 跟 you，am 跟 I。" },
-      { t:"你要几个盘子？", m:"数一数需要几个盘子，问一问、答一答。",
-        b:[["How many plates?","你要几个盘子？"]], a:[[".",""]], zb:"你要几个盘子？", za:"个。",
-        opts:[["Five","五"],["Three","三"],["Two","两"],["Ten","十"]],
-        tip:"小发现：问数量用 How many …? 后面的词要加 s：plates 是好几个盘子。" } ]
-  ]
-};
+];
 </script>
 <script>
 "use strict";
@@ -1001,7 +903,6 @@ function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floo
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 var state = {
-  edition: store("eng-edition") || "new",
   speed: store("eng-speed") || "slow",
   mode: null, unitIdx: 0, readTab: "words",
   dictInterval: parseInt(store("eng-dict-interval")||"0",10),
@@ -1009,12 +910,102 @@ var state = {
   dictSpell: store("eng-dict-spell") || "no",
   flashDir: store("eng-flash-dir") || "en2zh"
 };
-if(!BOOKS[state.edition]) state.edition="new";
-function book(){ return BOOKS[state.edition]; }
+function book(){ return BOOK; }
 function unit(){ return book().units[state.unitIdx]; }
 function unitLabel(u,i){ return "Unit "+(i+1)+" "+u.title; }
 
-/* ---------- 发音：优先标准美式/英式高质量语音，语速放慢适合跟读 ---------- */
+/* ---------- 预录音频：课本单词/句子/语法例句固定音色，谁打开都一样 ----------
+   按单元合并成 6 个音频文件（assets/audio/unit-1.mp3 … unit-6.mp3），
+   AUDIO_MAP: 归一化文本 -> [文件序号, 起始毫秒, 时长毫秒]，点哪个播哪段，按需加载。
+   拍照识别/手打的未知文本不在表里，仍用手机自带语音兜底。 */
+var AUDIO_FILES=["assets/audio/unit-1.txt","assets/audio/unit-2.txt","assets/audio/unit-3.txt","assets/audio/unit-4.txt","assets/audio/unit-5.txt","assets/audio/unit-6.txt"];
+var AUDIO_MAP={"name":[0,0,1049],"n, a, m, e":[0,1089,2819],"nice":[0,3948,1688],"n, i, c, e":[0,5676,2783],"ear":[0,8499,922],"e, a, r":[0,9462,3109],"hand":[0,12611,1087],"h, a, n, d":[0,13738,2727],"eye":[0,16505,909],"e, y, e":[0,17454,2292],"mouth":[0,19786,1140],"m, o, u, t, h":[0,20965,3393],"arm":[0,24398,1006],"a, r, m":[0,25444,2392],"can":[0,27876,894],"c, a, n":[0,28810,2492],"share":[0,31342,1085],"s, h, a, r, e":[0,32466,3214],"smile":[0,35721,1231],"s, m, i, l, e":[0,36992,3054],"listen":[0,40086,1024],"l, i, s, t, e, n":[0,41150,4392],"help":[0,45582,982],"h, e, l, p":[0,46604,2885],"say":[0,49530,909],"s, a, y":[0,50478,2541],"friend":[0,53060,1156],"f, r, i, e, n, d":[0,54256,3642],"good":[0,57937,849],"g, o, o, d":[0,58826,2851],"hello! i'm mike black.":[0,61717,2788],"hi! my name is wu binbin.":[0,64545,3060],"nice to meet you.":[0,67645,2095],"nice to meet you too.":[0,69780,2155],"wave your hand.":[0,71975,1906],"we can share.":[0,73921,2218],"i listen.":[0,76179,1640],"i smile.":[0,77859,1790],"i help.":[0,79690,1648],"i share.":[0,81377,1615],"am i a good friend? yes, i am.":[0,83033,4210],"hello! i'm mike.":[0,87282,2330],"mike":[0,89653,937],"hello! i'm sarah.":[0,90629,2279],"sarah":[0,92948,1099],"hello! i'm wu binbin.":[0,94087,2692],"wu binbin":[0,96818,1546],"hello! i'm john.":[0,98404,2125],"john":[0,100570,838],"hello":[0,101447,978],"i'm":[0,102466,1263],"nice to meet you. — nice to meet you too.":[0,103769,3846],"wu":[0,107655,1026],"binbin":[0,108722,1061],"i":[0,109822,1183],"mum":[1,0,1039],"m, u, m":[1,1079,2476],"dad":[1,3595,943],"d, a, d":[1,4578,2173],"grandma":[1,6791,1142],"g, r, a, n, d, m, a":[1,7973,4811],"grandpa":[1,12824,1126],"g, r, a, n, d, p, a":[1,13990,4133],"grandmother":[1,18162,1364],"g, r, a, n, d, m, o, t, h, e, r":[1,19566,6892],"grandfather":[1,26498,1570],"g, r, a, n, d, f, a, t, h, e, r":[1,28108,5724],"mother":[1,33872,1150],"m, o, t, h, e, r":[1,35062,3841],"father":[1,38944,1126],"f, a, t, h, e, r":[1,40110,4320],"me":[1,44470,845],"m, e":[1,45355,1753],"sister":[1,47149,1136],"s, i, s, t, e, r":[1,48324,4317],"family":[1,52681,1511],"f, a, m, i, l, y":[1,54232,3819],"have":[1,58091,1114],"h, a, v, e":[1,59245,2974],"big":[1,62259,876],"b, i, g":[1,63175,2436],"cousin":[1,65651,929],"c, o, u, s, i, n":[1,66620,3963],"brother":[1,70623,981],"b, r, o, t, h, e, r":[1,71644,4840],"baby":[1,76524,956],"b, a, b, y":[1,77520,3026],"uncle":[1,80586,929],"u, n, c, l, e":[1,81555,3105],"aunt":[1,84700,902],"a, u, n, t":[1,85642,2790],"small":[1,88471,1174],"s, m, a, l, l":[1,89685,3454],"this is my friend, sarah miller.":[1,93179,3453],"this is my grandma.":[1,96672,2531],"this is my grandpa.":[1,99243,2738],"this is my mum.":[1,102021,2484],"this is my dad.":[1,104545,2477],"you have a big family.":[1,107062,2718],"is this your sister?":[1,109820,3127],"no, it's my cousin.":[1,112987,2479],"is that your brother?":[1,115506,2663],"yes, it is.":[1,118209,1832],"this is my sister.":[1,120081,2741],"this is my brother.":[1,122862,2727],"this is":[1,125629,1714],"my":[1,127383,1070],"this":[1,128493,1092],"is":[1,129625,1059],"is this your brother?":[1,130725,2796],"is this your cousin?":[1,133560,2283],"is this your mum?":[1,135883,2246],"is this":[1,138170,1953],"your":[1,140163,1322],"yes, it is. no, it's my cousin.":[1,141525,3792],"like":[2,0,2209],"l, i, k, e":[2,2249,2807],"dog":[2,5096,960],"d, o, g":[2,6096,2175],"pet":[2,8311,906],"p, e, t":[2,9257,2371],"cat":[2,11668,975],"c, a, t":[2,12683,2314],"fish":[2,15037,963],"f, i, s, h":[2,16041,3303],"bird":[2,19383,950],"b, i, r, d":[2,20374,2791],"rabbit":[2,23204,1145],"r, a, b, b, i, t":[2,24389,3680],"go":[2,28109,764],"g, o":[2,28913,1746],"zoo":[2,30699,910],"z, o, o":[2,31648,2344],"fox":[2,34033,1095],"f, o, x":[2,35168,2638],"miss":[2,37845,1023],"m, i, s, s":[2,38908,3456],"panda":[2,42404,1083],"p, a, n, d, a":[2,43527,3587],"cute":[2,47154,1015],"c, u, t, e":[2,48209,2938],"monkey":[2,51187,1097],"m, o, n, k, e, y":[2,52325,3683],"tiger":[2,56047,1047],"t, i, g, e, r":[2,57134,3667],"elephant":[2,60841,1174],"e, l, e, p, h, a, n, t":[2,62055,4863],"lion":[2,66958,1128],"l, i, o, n":[2,68126,2894],"animal":[2,71059,1012],"a, n, i, m, a, l":[2,72111,3838],"giraffe":[2,75990,1311],"g, i, r, a, f, f, e":[2,77341,4735],"tall":[2,82116,1023],"t, a, l, l":[2,83179,3082],"fast":[2,86302,1165],"f, a, s, t":[2,87507,2923],"good morning, mike!":[2,90470,1890],"i like your dog.":[2,92400,2593],"do you have a pet?":[2,95033,2199],"yes, i do. i have a cat.":[2,97272,2985],"no, i don't.":[2,100297,2403],"i like cats.":[2,102740,2312],"i like birds.":[2,105092,2253],"let's go to the zoo!":[2,107385,2241],"what's this? it's a fox.":[2,109666,3523],"it's a red panda.":[2,113230,2215],"do you have a cat?":[2,115485,2254],"do you have a dog?":[2,117778,2363],"do you have a rabbit?":[2,120181,2484],"do you have a bird?":[2,122705,2394],"do you have":[2,125139,1844],"a":[2,127023,765],"yes, i do. no, i don't.":[2,127828,3435],"do":[2,131303,615],"you":[2,131958,813],"cats":[2,132811,1052],"i like dogs.":[2,133903,2313],"dogs":[2,136256,1060],"birds":[2,137356,1088],"i like rabbits.":[2,138484,2641],"rabbits":[2,141165,1344],"i like":[2,142549,2110],"apple":[3,0,915],"a, p, p, l, e":[3,955,3243],"banana":[3,4239,1058],"b, a, n, a, n, a":[3,5337,3839],"farm":[3,9215,1121],"f, a, r, m":[3,10376,3121],"air":[3,13537,920],"a, i, r":[3,14497,2538],"orange":[3,17075,1135],"o, r, a, n, g, e":[3,18251,3411],"grape":[3,21701,1047],"g, r, a, p, e":[3,22788,3347],"school":[3,26176,1052],"s, c, h, o, o, l":[3,27267,3583],"garden":[3,30891,1045],"g, a, r, d, e, n":[3,31975,4098],"need":[3,36113,1170],"n, e, e, d":[3,37323,2805],"water":[3,40168,1162],"w, a, t, e, r":[3,41371,3211],"flower":[3,44621,1150],"f, l, o, w, e, r":[3,45811,4055],"grass":[3,49906,1171],"g, r, a, s, s":[3,51118,3382],"plant":[3,54540,1185],"p, l, a, n, t":[3,55765,3165],"new":[3,58970,860],"n, e, w":[3,59870,2257],"tree":[3,62167,895],"t, r, e, e":[3,63102,2847],"sun":[3,65989,881],"s, u, n":[3,66910,2449],"give":[3,69399,900],"g, i, v, e":[3,70339,2997],"us":[3,73376,926],"u, s":[3,74342,1896],"them":[3,76278,1024],"t, h, e, m":[3,77342,3117],"do you like apples?":[3,80499,2577],"no, i don't. i like bananas.":[3,83116,3944],"yes, i do.":[3,87100,1789],"i see an apple.":[3,88929,2379],"i see grapes.":[3,91349,2271],"grapes are small.":[3,93660,2392],"bananas are long.":[3,96092,2537],"we can water the flowers.":[3,98669,2863],"let's grow a tree!":[3,101572,2432],"apples":[3,104043,1112],"do you like bananas?":[3,105195,2783],"bananas":[3,108018,1277],"do you like grapes?":[3,109335,2692],"grapes":[3,112067,1106],"do you like oranges?":[3,113213,2666],"oranges":[3,115919,1315],"do you like":[3,117273,1746],"yes, i do. no, i don't. i like bananas.":[3,119059,4571],"an apple":[3,123670,1634],"i see a banana.":[3,125344,3104],"a banana":[3,128488,1800],"i see an orange.":[3,130328,2707],"an orange":[3,133074,1852],"i see":[3,134966,1563],"see":[3,136569,873],"an":[3,137483,946],"colour":[4,0,974],"c, o, l, o, u, r":[4,1014,3593],"green":[4,4647,1106],"g, r, e, e, n":[4,5793,3141],"red":[4,8974,1023],"r, e, d":[4,10036,2472],"blue":[4,12548,822],"b, l, u, e":[4,13410,2916],"make":[4,16366,1060],"m, a, k, e":[4,17466,2913],"purple":[4,20420,1036],"p, u, r, p, l, e":[4,21496,3303],"brown":[4,24839,1132],"b, r, o, w, n":[4,26011,3437],"bear":[4,29488,944],"b, e, a, r":[4,30473,3138],"yellow":[4,33651,1017],"y, e, l, l, o, w":[4,34707,3887],"duck":[4,38634,858],"d, u, c, k":[4,39532,2909],"sea":[4,42481,902],"s, e, a":[4,43422,2455],"some":[4,45917,977],"s, o, m, e":[4,46934,3047],"pink":[4,50020,959],"p, i, n, k":[4,51020,3047],"draw":[4,54106,1061],"d, r, a, w":[4,55207,3163],"white":[4,58410,1186],"w, h, i, t, e":[4,59635,3575],"black":[4,63250,1045],"b, l, a, c, k":[4,64335,3447],"what colour is it?":[4,67822,2240],"it's orange.":[4,70103,2065],"what colours do you like?":[4,72208,2736],"i like red and pink.":[4,74983,3205],"let's draw some red and pink flowers.":[4,78228,4078],"i see colours here and there.":[4,82346,3829],"purple flowers, green grass and blue sea.":[4,86215,4078],"a big brown bear.":[4,90333,2725],"what colour is it? it's orange.":[4,93098,3863],"what colour is it? it's red.":[4,97001,3586],"what colour is it? it's blue.":[4,100627,3600],"what colour is it? it's green.":[4,104267,3813],"what colour is it? it's yellow.":[4,108120,3674],"what colour is it it's":[4,111835,3590],"what":[4,115464,1476],"it":[4,116980,823],"it's":[4,117843,1128],"let's draw some red flowers.":[4,119011,3325],"let's draw some pink flowers.":[4,122375,3196],"let's draw some blue flowers.":[4,125611,3235],"let's draw some purple flowers.":[4,128886,3328],"let's draw some":[4,132254,2203],"flowers":[4,134497,1316],"let's":[4,135853,1404],"one":[5,0,812],"o, n, e":[5,852,2194],"two":[5,3086,738],"t, w, o":[5,3864,2275],"three":[5,6179,894],"t, h, r, e, e":[5,7113,3396],"four":[5,10549,1047],"f, o, u, r":[5,11636,3159],"five":[5,14835,1091],"f, i, v, e":[5,15966,2877],"six":[5,18883,1123],"s, i, x":[5,20046,2614],"seven":[5,22700,946],"s, e, v, e, n":[5,23686,3758],"eight":[5,27485,885],"e, i, g, h, t":[5,28410,3545],"nine":[5,31994,1167],"n, i, n, e":[5,33202,2919],"ten":[5,36161,814],"t, e, n":[5,37015,2463],"old":[5,39518,1053],"o, l, d":[5,40611,2309],"year":[5,42959,970],"y, e, a, r":[5,43969,3141],"o'clock":[5,47150,1144],"o, c, l, o, c, k":[5,48334,3590],"cut":[5,51964,881],"c, u, t":[5,52885,2494],"eat":[5,55419,881],"e, a, t":[5,56340,2232],"cake":[5,58612,940],"c, a, k, e":[5,59592,2847],"how old are you?":[5,62479,1891],"i'm five years old.":[5,64410,2475],"how many apples?":[5,66925,2648],"two.":[5,69613,753],"it's seven o'clock.":[5,70406,2243],"jump! jump! jump! one, two, three!":[5,72689,4302],"one orange, two apples and three bananas.":[5,77031,4488],"numbers are helpful.":[5,81559,2745],"how old are you? i'm five years old.":[5,84344,4044],"how old are you? i'm six years old.":[5,88428,4078],"how old are you? i'm seven years old.":[5,92546,4141],"how old are you? i'm eight years old.":[5,96727,4165],"how old are you? i'm nine years old.":[5,100932,4088],"how old are you i'm":[5,105060,2505],"years old":[5,107605,1386],"how":[5,109031,1024],"are":[5,110095,1159],"years":[5,111294,1141],"how many apples? two.":[5,112475,2727],"how many apples? three.":[5,115242,2781],"how many apples? five.":[5,118063,3098],"how many apples? ten.":[5,121201,2686],"how many apples":[5,123927,2587],"many":[5,126554,1064]};
+function audioKey(text){
+  return String(text).toLowerCase().replace(/\s+/g," ").replace(/\s+([.?!,,])/g,"$1").trim();
+}
+var audioEls={}, audioLoads={}, audioCur=null;
+function audioEl(fi){
+  if(!audioEls[fi]){
+    var a=new Audio(); a.preload="auto";
+    audioEls[fi]=a;
+  }
+  return audioEls[fi];
+}
+/* GitHub 版音频以 base64 文本存放，按单元 fetch 解码成 Blob 播放，只下当前单元 */
+function loadAudio(fi){
+  if(audioLoads[fi]) return audioLoads[fi];
+  audioLoads[fi]=fetch(AUDIO_FILES[fi]).then(function(r){
+    if(!r.ok) throw new Error("audio "+r.status);
+    return r.text();
+  }).then(function(t){
+    var bin=atob(t.replace(/\s+/g,""));
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    var a=audioEl(fi);
+    a.src=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+    a.load();
+    return a;
+  });
+  return audioLoads[fi];
+}
+/* 进单元时提前加载这个单元要用到的音频文件，点读不等待 */
+function preloadUnitAudio(){
+  var texts=[], u=unit();
+  u.words.forEach(function(w){ texts.push(w[0]); });
+  u.sents.forEach(function(s){ texts.push(s[0]); });
+  GRAMMAR[state.unitIdx].forEach(function(pat){
+    pat.opts.forEach(function(o){ texts.push(gramSentence(pat,o).en); });
+  });
+  var seen={};
+  texts.forEach(function(t){
+    var m=AUDIO_MAP[audioKey(t)];
+    if(m && !seen[m[0]]){ seen[m[0]]=1; loadAudio(m[0]); }
+  });
+}
+function stopAudio(){
+  if(!audioCur) return;
+  var c=audioCur; audioCur=null;
+  clearTimeout(c.timer);
+  try{ c.el.pause(); }catch(e){}
+  c.fin();
+}
+/* 播预录片段；r 是原手机语音的语速(正常0.8/慢0.6)，预录本身已放慢到约0.78，
+   换算成 playbackRate：正常档约1.0，慢速档约0.77，听写更慢 */
+function playClip(m, r){
+  return new Promise(function(resolve){
+    stopAudio();
+    var el=audioEl(m[0]);
+    var start=m[1]/1000, dur=m[2]/1000;
+    var pr=Math.min(1.1, Math.max(0.5, (r||rate())/0.78));
+    var done=false;
+    function fin(){ if(!done){ done=true; if(audioCur&&audioCur.el===el) audioCur=null; resolve(); } }
+    audioCur={ el:el, timer:null, fin:fin };
+    function begin(){
+      if(done) return;
+      try{ el.currentTime=start; }catch(e){}
+      el.playbackRate=pr;
+      if("preservesPitch" in el) el.preservesPitch=true;
+      var p=el.play();
+      if(p && p.catch) p.catch(function(){ fin(); });
+      audioCur.timer=setTimeout(function(){
+        try{ el.pause(); }catch(e){}
+        fin();
+      }, dur/pr*1000 + 250);
+    }
+    loadAudio(m[0]).then(function(){
+      if(done) return;
+      if(el.readyState>=1) begin();
+      else{
+        var onMeta=function(){ el.removeEventListener("loadedmetadata",onMeta); begin(); };
+        el.addEventListener("loadedmetadata",onMeta);
+        el.addEventListener("error",function(){ fin(); },{once:true});
+      }
+    }).catch(function(){ fin(); });
+    setTimeout(fin, 20000); /* 网络太差别卡住流程 */
+  });
+}
+
+/* ---------- 手机语音兜底：拍照/手打的未知文本才用，优先标准音色 ---------- */
 var enVoice=null;
 function voiceScore(v){
   var lang=(v.lang||"").replace("_","-"), name=(v.name||"").toLowerCase();
@@ -1052,6 +1043,8 @@ if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pi
 function rate(){ return state.speed==="slow" ? 0.6 : 0.8; }
 var speakToken=0;
 function speakOnce(text, r){
+  var clip=AUDIO_MAP[audioKey(text)];
+  if(clip) return playClip(clip, r);
   return new Promise(function(resolve){
     if(!("speechSynthesis" in window)){ resolve(); return; }
     if(!enVoice) pickVoice(); /* 语音列表常异步加载，读之前再挑一次 */
@@ -1067,11 +1060,13 @@ function speakOnce(text, r){
 }
 function speak(text){ /* 点读单个：先停掉正在读的 */
   speakToken++;
+  stopAudio();
   if("speechSynthesis" in window) speechSynthesis.cancel();
   return speakOnce(text);
 }
 function stopSpeaking(){
   speakToken++;
+  stopAudio();
   if("speechSynthesis" in window) speechSynthesis.cancel();
   clearReadHighlight();
 }
@@ -1129,18 +1124,6 @@ document.querySelectorAll("[data-back]").forEach(function(b){
 });
 
 /* ---------- 首页 ---------- */
-function renderHome(){
-  $("editionDesc").textContent=book().desc;
-  $("editionNote").innerHTML=book().note;
-  document.querySelectorAll("#editionSeg button").forEach(function(b){
-    b.classList.toggle("on", b.getAttribute("data-edition")===state.edition);
-  });
-}
-document.querySelectorAll("#editionSeg button").forEach(function(b){
-  b.addEventListener("click",function(){
-    state.edition=b.getAttribute("data-edition"); store("eng-edition",state.edition); renderHome();
-  });
-});
 var MODE_TITLES={ read:["带读课文","选今天要读的单元"], dict:["报听写","选要听写的单元"], flash:["背单词","选要背的单元"], grammar:["学语法","选单元，看这个单元要学的句型"] };
 document.querySelectorAll(".mode-btn").forEach(function(b){
   b.addEventListener("click",function(){
@@ -1151,13 +1134,13 @@ document.querySelectorAll(".mode-btn").forEach(function(b){
 });
 function renderUnits(){
   $("unitsTitle").textContent=MODE_TITLES[state.mode][0];
-  $("unitsSub").textContent=MODE_TITLES[state.mode][1]+" · "+(state.mode==="grammar" ? (state.edition==="new"?"2024 新版":"旧版") : book().desc);
+  $("unitsSub").textContent=MODE_TITLES[state.mode][1]+" · "+book().desc;
   var html="";
   book().units.forEach(function(u,i){
     var badge, extra="";
     if(state.mode==="grammar"){
       badge="★ "+gramUnitStars(i)+" / 8";
-      extra='<br><span class="u-zh">句型：'+GRAMMAR[state.edition][i].map(function(p){return esc(p.t);}).join(" · ")+'</span>';
+      extra='<br><span class="u-zh">句型：'+GRAMMAR[i].map(function(p){return esc(p.t);}).join(" · ")+'</span>';
     }else{
       badge=u.words.length+" 个词";
     }
@@ -1192,6 +1175,7 @@ document.querySelectorAll("#speedSeg button, #photoSpeedSeg button").forEach(fun
 
 /* ---------- 带读 ---------- */
 function openRead(){
+  preloadUnitAudio();
   var u=unit();
   $("readTitle").textContent=unitLabel(u,state.unitIdx)+" · "+u.zh;
   var wh="";
@@ -1248,6 +1232,7 @@ $("readStopBtn").addEventListener("click", stopSpeaking);
 /* ---------- 报听写 ---------- */
 var dict={ items:[], title:"", idx:0, wrong:{}, timer:null, countdown:null, speaking:false };
 function openDictSetup(words, title, fromPhoto, note){
+  if(!fromPhoto) preloadUnitAudio();
   dict.sourceWords=words; dict.title=title; dict.fromPhoto=!!fromPhoto;
   var dn=$("dictDedupeNote");
   if(note){ dn.textContent=note; dn.classList.remove("hidden"); }
@@ -1297,6 +1282,7 @@ function dictSpeakCurrent(){
   $("dictStatus").textContent="仔细听，写下来…";
   var word=dict.items[i][0];
   var token=++speakToken;
+  stopAudio();
   if("speechSynthesis" in window) speechSynthesis.cancel();
   dict.speaking=true;
   /* 听写比跟读再慢一点，听清每个音再写 */
@@ -1379,12 +1365,13 @@ $("dictAgainBtn").addEventListener("click",function(){ startDict(dict.sourceWord
 
 /* ---------- 背单词 ---------- */
 var flash={ queue:[], current:null, flipped:false, total:0 };
-function knownKey(){ return "eng-known-"+state.edition+"-"+state.unitIdx; }
+function knownKey(){ return "eng-known-new-"+state.unitIdx; }
 function getKnown(){
   try{ return JSON.parse(store(knownKey())||"[]"); }catch(e){ return []; }
 }
 function setKnown(arr){ store(knownKey(), JSON.stringify(arr)); }
 function openFlash(){
+  preloadUnitAudio();
   var u=unit();
   $("flashTitle").textContent="背单词 · "+unitLabel(u,state.unitIdx);
   renderFlashDir();
@@ -1691,12 +1678,12 @@ $("photoDictBtn").addEventListener("click",function(){
 
 /* ---------- 学语法 ---------- */
 var gram={ patIdx:0, optIdx:0, puzzle:null, quiz:null };
-function gramPatterns(){ return GRAMMAR[state.edition][state.unitIdx]; }
+function gramPatterns(){ return GRAMMAR[state.unitIdx]; }
 function gramPat(){ return gramPatterns()[gram.patIdx]; }
 function gramProgress(){
   try{ return JSON.parse(store("eng-grammar-v1")||"{}"); }catch(e){ return {}; }
 }
-function gramKey(unitIdx,patIdx){ return state.edition+"-"+unitIdx+"-"+patIdx; }
+function gramKey(unitIdx,patIdx){ return "new-"+unitIdx+"-"+patIdx; }
 function gramPatStars(unitIdx,patIdx){
   var r=gramProgress()[gramKey(unitIdx,patIdx)]||{};
   return (r.puzzle?1:0)+(r.quiz||0);
@@ -1721,6 +1708,7 @@ function gramSentence(pat,opt){
 }
 function gramCurrent(){ return gramSentence(gramPat(), gramPat().opts[gram.optIdx]); }
 function openGrammar(){
+  preloadUnitAudio();
   gram.patIdx=0; gram.optIdx=0;
   $("gramTitle").textContent="学语法 · "+unitLabel(unit(),state.unitIdx);
   renderGrammar();
@@ -1933,10 +1921,9 @@ $("quizNextBtn").addEventListener("click",function(){
 $("quizAgainBtn").addEventListener("click",function(){ startQuiz(); });
 
 /* ---------- 启动 ---------- */
-renderHome();
 renderSpeed();
 if(!("speechSynthesis" in window)){
-  $("readHint").textContent="这台手机的浏览器不支持朗读，换微信里打开或用系统浏览器试试。";
+  $("readHint").textContent="课本里的单词句子点一下就能听；拍照识别的词需要浏览器朗读功能，这台手机不支持，换微信里打开或用系统浏览器试试。";
 }
 </script>
 </body>
