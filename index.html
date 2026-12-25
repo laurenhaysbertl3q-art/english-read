@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>弟弟英语带读</title>
-<link rel="preload" as="image" href="assets/hero.svg" />
 <style>
   :root{
     --bg:#e9efff; --card:#ffffff; --card2:#dde6ff; --ink:#1b1e4b; --muted:#4d5485;
@@ -363,9 +362,14 @@
   /* ===== 写实机甲照片（炫卡斗士） ===== */
   .bg-mecha{display:none;}
   .home-head{
-    background:linear-gradient(90deg, rgba(14,10,38,.92) 0%, rgba(14,10,38,.64) 52%, rgba(14,10,38,.10) 84%),
-               url(assets/hero.svg) 74% 36% / cover no-repeat #171233;
+    background:linear-gradient(90deg, rgba(14,10,38,.92) 0%, rgba(14,10,38,.62) 52%, rgba(14,10,38,.08) 84%) #171233;
+    background-size:cover; background-position:72% 38%; background-repeat:no-repeat;
     min-height:218px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  }
+  .hero-swap{
+    position:absolute; right:12px; bottom:12px; z-index:2; min-height:40px;
+    padding:6px 14px; border-radius:999px; font-size:14px; font-weight:800;
+    background:rgba(10,8,32,.72); color:#ffd640; border:2px solid rgba(255,214,64,.75);
   }
   .home-head::after{display:none;}
   .home-head h1{max-width:64%;}
@@ -376,22 +380,29 @@
   .mode-img{width:100%; height:128px; object-fit:cover; object-position:center 30%; display:block;}
   .mode-btn .t{margin-top:11px; padding:0 8px;}
   .mode-btn .d{padding:0 8px;}
-  .topbar::after{
-    content:""; flex:none; width:56px; height:56px; margin-left:auto;
-    border-radius:16px; border:2px solid var(--line);
-    background-size:cover; background-position:center 28%;
+  .topbar-mecha{
+    flex:none; width:56px; height:56px; margin-left:auto; object-fit:cover; object-position:center 28%;
+    border-radius:16px; border:2px solid var(--line); background:var(--card2);
   }
-  #view-units .topbar::after, #view-read .topbar::after{background-image:url(assets/card-read.svg);}
-  #view-dict-setup .topbar::after, #view-dict-run .topbar::after,
-  #view-dict-answer .topbar::after{background-image:url(assets/card-dict.svg);}
-  #view-flash .topbar::after{background-image:url(assets/card-flash.svg);}
-  #view-photo .topbar::after{background-image:url(assets/card-photo.svg);}
+  .unit-img{
+    flex:none; width:74px; height:74px; object-fit:contain; background:#fff;
+    border-radius:16px; border:2px solid var(--line); padding:3px;
+  }
+  .reward-img{
+    width:min(420px,100%); aspect-ratio:4/3; object-fit:cover; object-position:center 30%;
+    border-radius:20px; border:3px solid var(--line); box-shadow:var(--shadow);
+  }
+  .reward-banner{
+    width:100%; height:148px; object-fit:cover; object-position:center 30%; display:block;
+    border-radius:18px; border:3px solid var(--line); margin-bottom:12px;
+  }
   @media (max-width:560px){
     .home-head{min-height:208px;}
     .home-head h1{max-width:68%; font-size:26px; white-space:nowrap;}
     .home-head p{max-width:58%; font-size:14px;}
     .mode-img{height:104px;}
-    .topbar::after{width:48px; height:48px;}
+    .topbar-mecha{width:48px; height:48px;}
+    .unit-img{width:62px; height:62px;}
   }
 </style>
 </head>
@@ -404,7 +415,20 @@
       <span class="hero-badge">⚡ 炫卡斗士主题 · 能量满格</span>
       <h1>三年级英语带读</h1>
       <p id="editionDesc">人教版 PEP 三年级上册 · 2024 新版</p>
+      <button type="button" class="hero-swap" id="heroSwapBtn">换一台机甲 ↻</button>
     </div>
+    <script>
+      /* 首页横幅每次打开随机一台，点按钮可换 */
+      var HEROES=["assets/hero-blue.svg","assets/hero-dragon.svg","assets/hero-lion.svg","assets/hero-bloodwing.svg"];
+      var heroIdx=Math.floor(Math.random()*HEROES.length);
+      function setHero(i){
+        heroIdx=(i+HEROES.length)%HEROES.length;
+        document.querySelector(".home-head").style.backgroundImage=
+          "linear-gradient(90deg, rgba(14,10,38,.92) 0%, rgba(14,10,38,.62) 52%, rgba(14,10,38,.08) 84%), url("+HEROES[heroIdx]+")";
+      }
+      setHero(heroIdx);
+      document.getElementById("heroSwapBtn").addEventListener("click",function(){ setHero(heroIdx+1); });
+    </script>
     <div class="edition-row">
       <span class="label">课本版本</span>
       <div class="seg" id="editionSeg" role="group" aria-label="课本版本">
@@ -414,22 +438,22 @@
     </div>
     <div class="mode-grid">
       <button type="button" class="mode-btn" data-mode="read">
-        <img class="mode-img" src="assets/card-read.svg" alt="" />
+        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
         <span class="t">带读课文</span>
         <span class="d">点单词、点句子就读</span>
       </button>
       <button type="button" class="mode-btn" data-mode="dict">
-        <img class="mode-img" src="assets/card-dict.svg" alt="" />
+        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
         <span class="t">报听写</span>
         <span class="d">自动读词，写完对答案</span>
       </button>
       <button type="button" class="mode-btn" data-mode="flash">
-        <img class="mode-img" src="assets/card-flash.svg" alt="" />
+        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
         <span class="t">背单词</span>
         <span class="d">翻卡片，不会的反复练</span>
       </button>
       <button type="button" class="mode-btn" data-mode="photo">
-        <img class="mode-img" src="assets/card-photo.svg" alt="" />
+        <img class="mode-img" alt="炫卡斗士机甲" width="600" height="450" />
         <span class="t">拍照识别</span>
         <span class="d">拍课本外的英文也能读</span>
       </button>
@@ -442,6 +466,7 @@
     <div class="topbar">
       <button type="button" class="back-btn" data-back="home">← 返回</button>
       <div><h2 id="unitsTitle">选单元</h2><div class="sub" id="unitsSub"></div></div>
+      <img class="topbar-mecha" alt="" />
     </div>
     <div class="unit-list" id="unitList"></div>
   </section>
@@ -451,6 +476,7 @@
     <div class="topbar">
       <button type="button" class="back-btn" data-back="units">← 返回</button>
       <div><h2 id="readTitle"></h2><div class="sub">点哪个读哪个，跟着大声读</div></div>
+      <img class="topbar-mecha" alt="" />
     </div>
     <div class="controls">
       <div class="tabs" id="readTabs" role="group" aria-label="单词或句子">
@@ -476,6 +502,7 @@
     <div class="topbar">
       <button type="button" class="back-btn" id="dictSetupBackBtn">← 返回</button>
       <div><h2 id="dictSetupTitle">报听写</h2><div class="sub">先准备好纸和笔</div></div>
+      <img class="topbar-mecha" alt="" />
     </div>
     <div class="setup-card">
       <div class="dedupe-note hidden" id="dictDedupeNote" role="status"></div>
@@ -506,6 +533,7 @@
     <div class="topbar">
       <button type="button" class="back-btn" id="dictQuitBtn">← 不听了</button>
       <div><h2 id="dictRunTitle">报听写</h2></div>
+      <img class="topbar-mecha" alt="" />
     </div>
     <div class="dict-stage">
       <div class="dict-progress" id="dictProgress"></div>
@@ -526,7 +554,9 @@
     <div class="topbar">
       <button type="button" class="back-btn" data-back="home">← 回首页</button>
       <div><h2>对答案</h2><div class="sub" id="answerSub">写错的点「标错」，点喇叭可以再听</div></div>
+      <img class="topbar-mecha" alt="" />
     </div>
+    <img class="reward-banner hidden" id="dictRewardImg" alt="炫卡斗士机甲" />
     <div class="controls">
       <button type="button" class="btn primary" id="dictWrongBtn">只听写错的</button>
       <button type="button" class="btn" id="dictAgainBtn">再听写一遍</button>
@@ -539,6 +569,7 @@
     <div class="topbar">
       <button type="button" class="back-btn" data-back="units">← 返回</button>
       <div><h2 id="flashTitle">背单词</h2><div class="sub">先自己想，再点卡片看答案</div></div>
+      <img class="topbar-mecha" alt="" />
     </div>
     <div class="controls">
       <div class="seg" id="flashDirSeg" role="group" aria-label="背单词方向">
@@ -562,7 +593,7 @@
       <div style="text-align:center;"><button type="button" class="btn" id="flashResetBtn">重新背这个单元</button></div>
     </div>
     <div class="done-box hidden" id="flashDone">
-      <div class="big" aria-hidden="true">🎉</div>
+      <img class="reward-img" id="flashDoneImg" alt="炫卡斗士机甲" />
       <h3>这个单元的单词都认识了！</h3>
       <p>过几天再来复习一遍，记得更牢。</p>
       <button type="button" class="btn primary big" id="flashDoneAgainBtn">再背一遍</button>
@@ -575,6 +606,7 @@
     <div class="topbar">
       <button type="button" class="back-btn" data-back="home">← 返回</button>
       <div><h2>拍照识别</h2><div class="sub">练习册、试卷、抄写作业都能拍</div></div>
+      <img class="topbar-mecha" alt="" />
     </div>
     <div class="photo-btns">
       <button type="button" class="photo-btn" id="takePhotoBtn">
@@ -754,8 +786,22 @@ function clearReadHighlight(){
 
 /* ---------- 页面切换 ---------- */
 var VIEWS=["home","units","read","dict-setup","dict-run","dict-answer","flash","photo"];
+/* 机甲素材池：功能卡、子页小图、奖励画面每次打开洗牌轮换，不重复 */
+var MECHA=["assets/card-read.svg","assets/card-dict.svg","assets/card-flash.svg",
+  "assets/mecha-tyrant.svg","assets/mecha-savannard.svg","assets/mecha-bloodwing.svg",
+  "assets/mecha-solidhorn.svg","assets/mecha-tachy.svg",
+  "assets/mecha-grid-tigun.svg","assets/mecha-grid-solid.svg","assets/mecha-grid-savannard.svg",
+  "assets/mecha-poster3.svg","assets/mecha-bluecop.svg","assets/mecha-combined.svg","assets/mecha-boy.svg"];
+var mechaDeck=shuffle(MECHA);
+function randomMecha(){ return MECHA[Math.floor(Math.random()*MECHA.length)]; }
+document.querySelectorAll(".mode-img").forEach(function(img,i){ img.src=mechaDeck[i]; });
+document.querySelectorAll(".topbar-mecha").forEach(function(img,i){
+  img.setAttribute("data-src", mechaDeck[4+i]);
+});
 function show(name){
   stopSpeaking(); stopDictTimer();
+  var thumb=document.querySelector("#view-"+name+" .topbar-mecha");
+  if(thumb && !thumb.getAttribute("src")) thumb.src=thumb.getAttribute("data-src");
   VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("hidden", v!==name); });
   window.scrollTo(0,0);
 }
@@ -790,7 +836,7 @@ function renderUnits(){
   var html="";
   book().units.forEach(function(u,i){
     html+='<button type="button" class="unit-btn" data-unit="'+i+'">'
-      +'<span class="ico" aria-hidden="true">'+u.icon+'</span>'
+      +'<img class="unit-img" src="assets/unit-'+(i+1)+'.svg" alt="" loading="lazy" decoding="async" />'
       +'<span><span class="u-no">Unit '+(i+1)+'</span><br>'
       +'<span class="u-en en">'+esc(u.title)+'</span><br>'
       +'<span class="u-zh">'+esc(u.zh)+'</span></span>'
@@ -963,6 +1009,7 @@ $("dictFinishBtn").addEventListener("click", showAnswers);
 $("dictQuitBtn").addEventListener("click",function(){ show("home"); });
 function showAnswers(){
   stopSpeaking(); stopDictTimer();
+  var reward=$("dictRewardImg"); reward.src=randomMecha(); reward.classList.remove("hidden");
   var html="";
   dict.items.forEach(function(w,i){
     html+='<div class="answer-row" data-i="'+i+'"><span class="no">'+(i+1)+'</span>'
@@ -1032,6 +1079,7 @@ document.querySelectorAll("#flashDirSeg button").forEach(function(b){
 });
 function nextFlash(){
   if(flash.queue.length===0){
+    $("flashDoneImg").src=randomMecha();
     $("flashMain").classList.add("hidden"); $("flashDone").classList.remove("hidden");
     flash.current=null; return;
   }
